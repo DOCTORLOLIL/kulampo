@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appName": "Kulampo",
+  "welcome": "Welcome",
+  "loginGoogle": "Continue with Google",
+  "loginApple": "Continue with Apple",
+  "loginEmail": "Continue with email",
+  "iAmFan": "I'm a fan",
+  "iAmArtist": "I'm an artist/politician",
+  "navHome": "Home",
+  "navDiscover": "Discover",
+  "navEvents": "Events",
+  "navMessages": "Messages",
+  "navProfile": "Profile",
+  "follow": "Follow",
+  "following": "Following",
+  "notifications": "Notifications",
+  "fansGroup": "Fans group",
+  "settings": "Settings",
+  "language": "Language",
+  "logout": "Log out",
+  "comingSoonVideo": "Coming soon: upload videos directly"
+}

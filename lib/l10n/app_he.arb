@@ -1,0 +1,23 @@
+{
+  "@@locale": "he",
+  "appName": "Kulampo",
+  "welcome": "ברוכים הבאים",
+  "loginGoogle": "כניסה עם Google",
+  "loginApple": "כניסה עם Apple",
+  "loginEmail": "כניסה עם מייל",
+  "iAmFan": "אני אוהד",
+  "iAmArtist": "אני אומן/פוליטיקאי",
+  "navHome": "בית",
+  "navDiscover": "גילוי",
+  "navEvents": "הופעות",
+  "navMessages": "הודעות",
+  "navProfile": "פרופיל",
+  "follow": "עקוב",
+  "following": "עוקב",
+  "notifications": "התראות",
+  "fansGroup": "קבוצת אוהדים",
+  "settings": "הגדרות",
+  "language": "שפה",
+  "logout": "יציאה",
+  "comingSoonVideo": "בקרוב: העלאת סרטונים ישירות"
+}

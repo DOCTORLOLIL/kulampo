@@ -1,0 +1,23 @@
+{
+  "@@locale": "ru",
+  "appName": "Kulampo",
+  "welcome": "Добро пожаловать",
+  "loginGoogle": "Войти через Google",
+  "loginApple": "Войти через Apple",
+  "loginEmail": "Войти по e-mail",
+  "iAmFan": "Я фанат",
+  "iAmArtist": "Я артист/политик",
+  "navHome": "Главная",
+  "navDiscover": "Обзор",
+  "navEvents": "Концерты",
+  "navMessages": "Сообщения",
+  "navProfile": "Профиль",
+  "follow": "Подписаться",
+  "following": "Вы подписаны",
+  "notifications": "Уведомления",
+  "fansGroup": "Группа фанатов",
+  "settings": "Настройки",
+  "language": "Язык",
+  "logout": "Выйти",
+  "comingSoonVideo": "Скоро: загрузка видео напрямую"
+}

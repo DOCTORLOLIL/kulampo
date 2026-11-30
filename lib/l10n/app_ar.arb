@@ -1,0 +1,23 @@
+{
+  "@@locale": "ar",
+  "appName": "Kulampo",
+  "welcome": "أهلاً وسهلاً",
+  "loginGoogle": "المتابعة باستخدام Google",
+  "loginApple": "المتابعة باستخدام Apple",
+  "loginEmail": "المتابعة بالبريد الإلكتروني",
+  "iAmFan": "أنا معجب",
+  "iAmArtist": "أنا فنان/سياسي",
+  "navHome": "الرئيسية",
+  "navDiscover": "اكتشف",
+  "navEvents": "العروض",
+  "navMessages": "الرسائل",
+  "navProfile": "الملف الشخصي",
+  "follow": "متابعة",
+  "following": "تتابعه",
+  "notifications": "الإشعارات",
+  "fansGroup": "مجموعة المعجبين",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "logout": "تسجيل الخروج",
+  "comingSoonVideo": "قريباً: رفع الفيديوهات مباشرة"
+}
