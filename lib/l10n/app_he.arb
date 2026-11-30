@@ -19,5 +19,214 @@
   "settings": "הגדרות",
   "language": "שפה",
   "logout": "יציאה",
-  "comingSoonVideo": "בקרוב: העלאת סרטונים ישירות"
+  "comingSoonVideo": "בקרוב: העלאת סרטונים ישירות",
+  "email": "מייל",
+  "password": "סיסמה",
+  "signIn": "כניסה",
+  "signUp": "הרשמה",
+  "noAccount": "אין לך חשבון? להרשמה",
+  "haveAccount": "כבר יש לך חשבון? כניסה",
+  "or": "או",
+  "checkEmail": "שלחנו לך מייל לאישור ההרשמה",
+  "errorGeneric": "משהו השתבש, נסו שוב",
+  "chooseRole": "איך תשתמשו ב־Kulampo?",
+  "fanDesc": "לעקוב אחרי אומנים ולקבל עדכונים",
+  "artistDesc": "לנהל דף, פוסטים והופעות",
+  "displayName": "שם תצוגה",
+  "save": "שמירה",
+  "saved": "נשמר",
+  "cancel": "ביטול",
+  "deleteAccount": "מחיקת החשבון",
+  "deleteAccountConfirm": "החשבון וכל המידע שלך יימחקו לצמיתות. להמשיך?",
+  "delete": "מחיקה",
+  "accessibility": "הצהרת נגישות",
+  "comingSoon": "בקרוב",
+  "role": "סוג חשבון",
+  "myPage": "הדף שלי",
+  "createPage": "הקמת דף אומן",
+  "editPage": "עריכת הדף",
+  "artistName": "שם האומן",
+  "category": "קטגוריה",
+  "categoryOther": "איזו קטגוריה?",
+  "bio": "על עצמי",
+  "links": "קישורים",
+  "website": "אתר",
+  "pickAvatar": "בחירת תמונת פרופיל",
+  "pickCover": "בחירת תמונת רקע",
+  "verified": "חשבון מאומת",
+  "posts": "פוסטים",
+  "nameRequired": "צריך למלא שם",
+  "createPagePrompt": "עוד אין לך דף אומן. בואו נקים אותו",
+  "feed": "פיד",
+  "myArtists": "האומנים שלי",
+  "search": "חיפוש אומן",
+  "all": "הכול",
+  "popular": "פופולריים",
+  "followers": "{count} עוקבים",
+  "noResults": "לא נמצאו אומנים",
+  "pickFirstArtists": "אחרי מי תרצו לעקוב?",
+  "pickFirstArtistsSub": "בחרו כמה אומנים, ותמיד אפשר להוסיף עוד",
+  "continueBtn": "המשך",
+  "skip": "דלג",
+  "noFollowsYet": "עוד לא עקבת אחרי אף אומן",
+  "discoverArtists": "גילוי אומנים",
+  "@followers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newPost": "פוסט חדש",
+  "whatsNew": "מה חדש?",
+  "addPhotos": "תמונות (עד 4)",
+  "youtubeLink": "קישור ליוטיוב",
+  "linkUrl": "קישור",
+  "schedule": "תזמון",
+  "scheduledFor": "מתוזמן ל־{date}",
+  "publish": "פרסום",
+  "comments": "תגובות",
+  "writeComment": "כתיבת תגובה",
+  "send": "שליחה",
+  "like": "לייק",
+  "report": "דיווח",
+  "reportReason": "למה מדווחים?",
+  "reasonSpam": "ספאם",
+  "reasonOffensive": "תוכן פוגעני",
+  "reasonFake": "מתחזה או מזויף",
+  "reasonOther": "אחר",
+  "reportSent": "תודה, הדיווח נשלח",
+  "deletePost": "מחיקת הפוסט",
+  "deletePostConfirm": "למחוק את הפוסט?",
+  "openInYoutube": "לצפייה ביוטיוב",
+  "emptyPost": "הפוסט ריק",
+  "invalidYoutube": "קישור יוטיוב לא תקין",
+  "noPostsYet": "עוד אין פוסטים",
+  "moreOptions": "אפשרויות נוספות",
+  "removePhoto": "הסרת תמונה",
+  "playVideo": "ניגון סרטון",
+  "@scheduledFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addEvent": "הוספת הופעה",
+  "editEvent": "עריכת הופעה",
+  "eventTitle": "כותרת",
+  "eventKind": "סוג",
+  "kindShow": "הופעה",
+  "kindLecture": "הרצאה",
+  "kindConference": "כנס",
+  "kindMeeting": "מפגש",
+  "kindOther": "אחר",
+  "dateTime": "תאריך ושעה",
+  "venue": "שם המקום",
+  "city": "עיר",
+  "location": "מיקום על המפה",
+  "pickLocation": "בחירת מיקום",
+  "searchAddress": "חיפוש כתובת או מקום",
+  "tapMapToPick": "אפשר גם ללחוץ על המפה",
+  "confirm": "אישור",
+  "ticketsLink": "קישור לכרטיסים",
+  "buyTickets": "לכרטיסים",
+  "notes": "פרטים נוספים",
+  "titleRequired": "צריך למלא כותרת ותאריך",
+  "deleteEvent": "מחיקת ההופעה",
+  "noEvents": "אין הופעות קרובות",
+  "fromMyArtists": "של האומנים שלי",
+  "nearMe": "קרוב אליי",
+  "useMyLocation": "להשתמש במיקום שלי",
+  "orSearchCity": "או חיפוש עיר",
+  "locationDenied": "אין הרשאת מיקום. אפשר לחפש עיר",
+  "kmAway": "{km} ק״מ",
+  "withinKm": "עד {km} ק״מ",
+  "listView": "רשימה",
+  "mapView": "מפה",
+  "openInMaps": "ניווט",
+  "@kmAway": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "@withinKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "notifNewPost": "{artist} פרסם/ה פוסט חדש",
+  "notifNewEvent": "{artist} – {title}",
+  "notifSettings": "הגדרות התראות",
+  "notifPosts": "פוסטים חדשים",
+  "notifEvents": "הופעות חדשות",
+  "onlyMyRegion": "הופעות רק באזור שלי",
+  "myRegion": "האזור שלי",
+  "myRegionNotSet": "לא נבחר. לחצו לבחירה",
+  "noNotifications": "אין התראות",
+  "@notifNewPost": {
+    "placeholders": {
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifNewEvent": {
+    "placeholders": {
+      "artist": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "writeMessage": "כתיבת הודעה",
+  "followToChat": "עקבו אחרי האומן כדי לכתוב בקבוצה",
+  "groupClosed": "הקבוצה סגורה כרגע",
+  "groupOpen": "קבוצת אוהדים פתוחה",
+  "dmsOpen": "לקבל הודעות פרטיות",
+  "sendMessage": "שליחת הודעה",
+  "blockedWord": "ההודעה מכילה מילה אסורה",
+  "blockUser": "חסימת המשתמש",
+  "blockFromGroup": "חסימה מהקבוצה ומההודעות",
+  "userBlocked": "המשתמש נחסם",
+  "blockedByArtist": "האומן חסם אותך מהקבוצה ומההודעות",
+  "noMessages": "אין הודעות עדיין",
+  "dmsClosed": "האומן לא מקבל הודעות פרטיות כרגע",
+  "artistBadge": "אומן",
+  "team": "צוות",
+  "inviteMember": "הזמנת חבר צוות",
+  "inviteHint": "החבר צריך להירשם עם אותו מייל",
+  "roleOwner": "בעלים",
+  "roleManager": "מנהל – הכול חוץ ממחיקת הדף",
+  "roleEditor": "עורך תוכן – פוסטים",
+  "roleEvents": "הופעות – לוח הופעות",
+  "roleModerator": "מפקח – קבוצה והודעות",
+  "invitePending": "ממתין להרשמה",
+  "inviteSent": "ההזמנה נשמרה",
+  "remove": "הסרה",
+  "myTeams": "דפים שאני בצוות שלהם",
+  "invitedToTeam": "{artist} הזמין/ה אותך לצוות",
+  "accept": "אישור",
+  "decline": "דחייה",
+  "leaveTeam": "יציאה מהצוות",
+  "emailInvalid": "מייל לא תקין",
+  "requestVerification": "בקשת וי כחול",
+  "proofUrl": "קישור לחשבון הרשמי שלך",
+  "proofHint": "למשל אינסטגרם או יוטיוב מאומת. כדאי לכתוב שם בביו: Kulampo",
+  "requestSent": "הבקשה נשלחה לבדיקה",
+  "requestPending": "הבקשה בבדיקה",
+  "requestRejected": "הבקשה הקודמת נדחתה. אפשר לשלוח שוב",
+  "@invitedToTeam": {
+    "placeholders": {
+      "artist": {
+        "type": "String"
+      }
+    }
+  }
 }

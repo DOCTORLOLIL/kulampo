@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Kulampo uses your photos to set your profile and cover images.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Kulampo uses the camera to take a profile photo.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Kulampo uses your location to show events near you.</string>
 </dict>
 </plist>

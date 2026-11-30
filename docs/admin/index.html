@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kulampo – ניהול</title>
+<style>
+  :root { --p:#7B2FF7; --p2:#4A0FB0; --bg:#f6f3fc; --card:#fff; --tx:#1d1530; --mut:#5e5670; --ok:#127a3e; --bad:#b3261e; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--tx); }
+  header { background:linear-gradient(135deg,var(--p2),var(--p)); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:1.3rem; }
+  header .sp { flex:1; }
+  nav { display:flex; gap:6px; flex-wrap:wrap; padding:10px 20px; background:#fff; border-bottom:1px solid #e3ddf0; position:sticky; top:0; z-index:2; }
+  nav button { border:0; background:#efe9fb; color:var(--p2); padding:10px 14px; border-radius:10px; cursor:pointer; font-size:.95rem; min-height:44px; }
+  nav button[aria-selected="true"] { background:var(--p); color:#fff; font-weight:700; }
+  main { max-width:1100px; margin:0 auto; padding:20px; }
+  .card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:0 1px 3px #0001; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .grow { flex:1; min-width:200px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+  .stat b { display:block; font-size:2rem; color:var(--p2); }
+  .mut { color:var(--mut); font-size:.9rem; }
+  button.b { border:0; padding:9px 14px; border-radius:10px; cursor:pointer; min-height:40px; font-size:.95rem; }
+  .pri { background:var(--p); color:#fff; } .ok { background:var(--ok); color:#fff; } .bad { background:var(--bad); color:#fff; } .sec { background:#efe9fb; color:var(--p2); }
+  input, textarea, select { font:inherit; padding:9px 10px; border:1px solid #cfc6e4; border-radius:10px; min-height:40px; }
+  textarea { width:100%; min-height:100px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline:3px solid #FFC93C; outline-offset:2px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; background:#efe9fb; color:var(--p2); font-size:.8rem; }
+  .tag.red { background:#fde7e5; color:var(--bad); }
+  .quote { background:#f6f3fc; border-inline-start:4px solid var(--p); padding:8px 12px; border-radius:8px; white-space:pre-wrap; margin:8px 0; }
+  #login { max-width:380px; margin:60px auto; }
+  #login input { width:100%; margin-bottom:10px; }
+  .hidden { display:none !important; }
+  #toast { position:fixed; bottom:20px; inset-inline-start:20px; background:#1d1530; color:#fff; padding:12px 16px; border-radius:10px; opacity:0; transition:.2s; }
+  #toast.show { opacity:1; }
+  a { color:var(--p2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kulampo · ניהול</h1><span class="sp"></span>
+  <span id="who" class="mut" style="color:#fff"></span>
+  <button id="logout" class="b sec hidden">יציאה</button>
+</header>
+
+<section id="login" class="card">
+  <h2>כניסת מנהל</h2>
+  <label for="em">מייל</label><input id="em" type="email" dir="ltr" autocomplete="email">
+  <label for="pw">סיסמה</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">
+  <button id="go" class="b pri" style="width:100%">כניסה</button>
+  <p id="lerr" class="mut" role="alert"></p>
+</section>
+
+<div id="app" class="hidden">
+  <nav role="tablist" aria-label="אזורים">
+    <button role="tab" data-t="dash">סקירה</button>
+    <button role="tab" data-t="verify">וי כחול</button>
+    <button role="tab" data-t="reports">דיווחים</button>
+    <button role="tab" data-t="users">משתמשים</button>
+    <button role="tab" data-t="artists">אומנים</button>
+    <button role="tab" data-t="cats">קטגוריות</button>
+    <button role="tab" data-t="words">מילים אסורות</button>
+    <button role="tab" data-t="bcast">הודעה לכולם</button>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const db = createClient('https://dicmyzhzkkypejzwephg.supabase.co', 'sb_publishable_f4Uid6sY_lXQfauoKibxVw_zn1ReiFL');
+const $ = (s) => document.querySelector(s);
+const view = $('#view');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date = (d) => new Date(d).toLocaleString('he-IL', { dateStyle:'short', timeStyle:'short' });
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+async function rpc(fn, args){ const { data, error } = await db.rpc(fn, args); if (error) { toast('שגיאה: '+error.message); throw error; } return data; }
+
+// ---------- auth ----------
+$('#go').onclick = async () => {
+  $('#lerr').textContent = '';
+  const { error } = await db.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value });
+  if (error) $('#lerr').textContent = 'כניסה נכשלה: ' + error.message; else start();
+};
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
+$('#logout').onclick = async () => { await db.auth.signOut(); location.reload(); };
+
+async function start(){
+  const { data:{ user } } = await db.auth.getUser();
+  if (!user) return;
+  const { data: isAdmin } = await db.rpc('is_admin');
+  if (!isAdmin) { $('#lerr').textContent = 'לחשבון הזה אין הרשאת ניהול.'; await db.auth.signOut(); return; }
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#logout').classList.remove('hidden');
+  $('#who').textContent = user.email;
+  show('dash');
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.t));
+function show(t){
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  view.innerHTML = '<p class="mut">טוען…</p>';
+  ({ dash, verify, reports, users, artists, cats, words, bcast })[t]();
+  view.focus();
+}
+
+// ---------- dashboard ----------
+async function dash(){
+  const s = await rpc('admin_stats');
+  const items = [['משתמשים',s.users],['אומנים',s.artists],['נרשמו היום',s.today],['נרשמו השבוע',s.week],['פוסטים',s.posts],['הופעות קרובות',s.events],['דיווחים פתוחים',s.open_reports],['בקשות וי פתוחות',s.open_verifications]];
+  view.innerHTML = '<div class="stats">' + items.map(([l,v]) => `<div class="card stat"><b>${v}</b>${l}</div>`).join('') + '</div>';
+}
+
+// ---------- blue check ----------
+async function verify(){
+  const { data } = await db.from('verification_requests').select('*, artists(id,name,avatar_url,followers_count,links)').eq('status','open').order('created_at');
+  if (!data?.length) { view.innerHTML = '<div class="card">אין בקשות פתוחות 🎉</div>'; return; }
+  view.innerHTML = data.map(r => `
+    <div class="card">
+      <div class="row"><strong class="grow">${esc(r.artists?.name)}</strong><span class="mut">${r.artists?.followers_count ?? 0} עוקבים · ${date(r.created_at)}</span></div>
+      <p>הוכחה: <a href="${esc(r.proof_url.startsWith('http') ? r.proof_url : 'https://' + r.proof_url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.proof_url)}</a></p>
+      ${r.note ? `<div class="quote">${esc(r.note)}</div>` : ''}
+      <div class="row"><input class="grow" id="n-${r.id}" placeholder="הערה לאומן (לא חובה)">
+        <button class="b ok" data-a="1" data-id="${r.id}">אישור ✓</button>
+        <button class="b bad" data-a="0" data-id="${r.id}">דחייה</button></div>
+    </div>`).join('');
+  view.querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
+    await rpc('admin_review_verification', { req: b.dataset.id, approve: b.dataset.a === '1', note: $('#n-' + b.dataset.id).value || null });
+    toast(b.dataset.a === '1' ? 'אושר' : 'נדחה'); verify();
+  });
+}
+
+// ---------- reports ----------
+const reasonHe = { spam:'ספאם', offensive:'פוגעני', fake:'מתחזה/מזויף', other:'אחר' };
+const typeHe = { post:'פוסט', comment:'תגובה', artist:'דף אומן', user:'משתמש', message:'הודעה' };
+async function preview(r){
+  const one = async (tbl, col) => (await db.from(tbl).select(col).eq('id', r.target_id).maybeSingle()).data;
+  if (r.target_type === 'post') return (await one('posts','body,youtube_id'))?.body ?? '(פוסט נמחק או בלי טקסט)';
+  if (r.target_type === 'comment') return (await one('comments','body'))?.body ?? '(נמחק)';
+  if (r.target_type === 'artist') return (await one('artists','name'))?.name ?? '(נמחק)';
+  if (r.target_type === 'user') return (await one('profiles','display_name'))?.display_name ?? '(נמחק)';
+  return (await one('group_messages','body'))?.body ?? (await one('dm_messages','body'))?.body ?? '(נמחק)';
+}
+async function reports(){
+  const { data } = await db.from('reports').select('*').eq('status','open').order('created_at');
+  if (!data?.length) { view.innerHTML = '<div class="card">אין דיווחים פתוחים 🎉</div>'; return; }
+  const previews = await Promise.all(data.map(preview));
+  view.innerHTML = data.map((r,i) => `
+    <div class="card">
+      <div class="row"><span class="tag">${typeHe[r.target_type]}</span><span class="tag red">${reasonHe[r.reason]}</span><span class="grow"></span><span class="mut">${date(r.created_at)}</span></div>
+      <div class="quote">${esc(previews[i])}</div>
+      <div class="row">
+        ${r.target_type !== 'user' ? `<button class="b bad" data-act="del" data-i="${i}">מחיקת התוכן</button>` : `<button class="b bad" data-act="ban" data-i="${i}">חסימת המשתמש</button>`}
+        <button class="b sec" data-act="dismiss" data-i="${i}">אין בעיה</button>
+      </div>
+    </div>`).join('');
+  view.querySelectorAll('button[data-act]').forEach(b => b.onclick = async () => {
+    const r = data[+b.dataset.i];
+    if (b.dataset.act === 'del') {
+      if (!confirm('למחוק את התוכן?')) return;
+      const tbl = { post:'posts', comment:'comments', artist:'artists', message:'group_messages' }[r.target_type];
+      const { error } = await db.from(tbl).delete().eq('id', r.target_id);
+      if (error) return toast('שגיאה: ' + error.message);
+      await rpc('admin_handle_report', { r: r.id, new_status: 'resolved' });
+    } else if (b.dataset.act === 'ban') {
+      if (!confirm('לחסום את המשתמש?')) return;
+      await rpc('admin_set_banned', { u: r.target_id, is_banned: true });
+      await rpc('admin_handle_report', { r: r.id, new_status: 'resolved' });
+    } else {
+      await rpc('admin_handle_report', { r: r.id, new_status: 'dismissed' });
+    }
+    toast('טופל'); reports();
+  });
+}
+
+// ---------- users ----------
+async function users(q=''){
+  const list = await rpc('admin_users', { q });
+  view.innerHTML = `<div class="card row"><input id="uq" class="grow" placeholder="חיפוש לפי מייל או שם" value="${esc(q)}"><button id="us" class="b pri">חיפוש</button></div>` +
+    list.map(u => `<div class="card row">
+      <div class="grow"><strong>${esc(u.display_name)}</strong> <span class="mut" dir="ltr">${esc(u.email)}</span><br>
+      <span class="tag">${u.role ?? '—'}</span> ${u.banned ? '<span class="tag red">חסום</span>' : ''} <span class="mut">${date(u.created_at)}</span></div>
+      <button class="b ${u.banned ? 'sec' : 'bad'}" data-u="${u.id}" data-b="${u.banned ? 0 : 1}">${u.banned ? 'ביטול חסימה' : 'חסימה'}</button>
+    </div>`).join('');
+  $('#us').onclick = () => users($('#uq').value.trim());
+  $('#uq').onkeydown = e => { if (e.key === 'Enter') $('#us').click(); };
+  view.querySelectorAll('button[data-u]').forEach(b => b.onclick = async () => {
+    await rpc('admin_set_banned', { u: b.dataset.u, is_banned: b.dataset.b === '1' }); toast('עודכן'); users($('#uq').value.trim());
+  });
+}
+
+// ---------- artists (verified / featured) ----------
+async function artists(q=''){
+  let req = db.from('artists').select('id,name,verified,featured,followers_count').order('followers_count', { ascending:false }).limit(100);
+  if (q) req = req.ilike('name', `%${q}%`);
+  const { data } = await req;
+  view.innerHTML = `<div class="card row"><input id="aq" class="grow" placeholder="חיפוש אומן" value="${esc(q)}"><button id="as" class="b pri">חיפוש</button></div>
+    <p class="mut">"מומלץ" = מופיע ראשון בשורת הפופולריים באפליקציה.</p>` +
+    (data ?? []).map(a => `<div class="card row">
+      <strong class="grow">${esc(a.name)} <span class="mut">${a.followers_count} עוקבים</span></strong>
+      <label><input type="checkbox" data-id="${a.id}" data-k="v" ${a.verified ? 'checked' : ''}> וי כחול</label>
+      <label><input type="checkbox" data-id="${a.id}" data-k="f" ${a.featured ? 'checked' : ''}> מומלץ</label>
+      <button class="b bad" data-del="${a.id}">מחיקת הדף</button>
+    </div>`).join('');
+  $('#as').onclick = () => artists($('#aq').value.trim());
+  $('#aq').onkeydown = e => { if (e.key === 'Enter') $('#as').click(); };
+  view.querySelectorAll('input[data-id]').forEach(c => c.onchange = async () => {
+    const id = c.dataset.id;
+    const v = view.querySelector(`input[data-id="${id}"][data-k="v"]`).checked, f = view.querySelector(`input[data-id="${id}"][data-k="f"]`).checked;
+    await rpc('admin_set_artist', { a: id, is_verified: v, is_featured: f }); toast('עודכן');
+  });
+  view.querySelectorAll('button[data-del]').forEach(b => b.onclick = async () => {
+    if (!confirm('למחוק את הדף וכל התוכן שלו? אי אפשר לבטל.')) return;
+    const { error } = await db.from('artists').delete().eq('id', b.dataset.del);
+    toast(error ? 'שגיאה: ' + error.message : 'נמחק'); artists($('#aq').value.trim());
+  });
+}
+
+// ---------- categories ----------
+const langs = [['he','עברית'],['en','English'],['ar','العربية'],['fr','Français'],['ru','Русский']];
+async function cats(){
+  const { data } = await db.from('categories').select('*').order('sort');
+  view.innerHTML = `<div class="card"><h3>קטגוריה חדשה</h3><div class="row">
+      <input id="c-slug" placeholder="slug באנגלית (למשל poet)" dir="ltr">
+      ${langs.map(([l,n]) => `<input id="c-${l}" placeholder="${n}" dir="${l==='he'||l==='ar'?'rtl':'ltr'}">`).join('')}
+      <input id="c-sort" type="number" value="50" style="width:90px" aria-label="סדר">
+      <button id="c-add" class="b pri">הוספה</button></div></div>` +
+    (data ?? []).map(c => `<div class="card row"><strong class="grow">${esc(c.name_he)} · ${esc(c.name_en)} · ${esc(c.name_ar)} · ${esc(c.name_fr)} · ${esc(c.name_ru)}</strong>
+      <span class="mut" dir="ltr">${esc(c.slug)}</span><button class="b bad" data-c="${c.id}">מחיקה</button></div>`).join('');
+  $('#c-add').onclick = async () => {
+    const row = { slug: $('#c-slug').value.trim(), sort: +$('#c-sort').value || 50 };
+    for (const [l] of langs) row['name_' + l] = $('#c-' + l).value.trim();
+    if (!row.slug || langs.some(([l]) => !row['name_' + l])) return toast('צריך למלא את כל השדות');
+    const { error } = await db.from('categories').insert(row);
+    toast(error ? 'שגיאה: ' + error.message : 'נוסף'); cats();
+  };
+  view.querySelectorAll('button[data-c]').forEach(b => b.onclick = async () => {
+    if (!confirm('למחוק? (אי אפשר אם יש אומנים בקטגוריה)')) return;
+    const { error } = await db.from('categories').delete().eq('id', b.dataset.c);
+    toast(error ? 'אי אפשר למחוק: יש אומנים בקטגוריה' : 'נמחק'); cats();
+  });
+}
+
+// ---------- banned words ----------
+async function words(){
+  const { data } = await db.from('banned_words').select('*').order('lang').order('word');
+  view.innerHTML = `<div class="card row"><input id="w" class="grow" placeholder="מילה או ביטוי">
+      <select id="wl">${[['all','כל השפות'],...langs].map(([l,n]) => `<option value="${l}">${n}</option>`).join('')}</select>
+      <button id="wa" class="b pri">הוספה</button></div>
+    <p class="mut">הודעה, תגובה או פוסט בקבוצה שמכילים מילה מהרשימה לא יישלחו.</p>
+    <div class="card">${(data ?? []).map(w => `<span class="tag" style="margin:4px">${esc(w.word)} <button class="b sec" style="min-height:28px;padding:2px 8px" data-w="${w.id}" aria-label="מחיקת ${esc(w.word)}">✕</button></span>`).join('')}</div>`;
+  $('#wa').onclick = async () => {
+    const word = $('#w').value.trim(); if (!word) return;
+    const { error } = await db.from('banned_words').insert({ word, lang: $('#wl').value });
+    toast(error ? 'שגיאה: ' + error.message : 'נוסף'); words();
+  };
+  view.querySelectorAll('button[data-w]').forEach(b => b.onclick = async () => { await db.from('banned_words').delete().eq('id', b.dataset.w); words(); });
+}
+
+// ---------- broadcast ----------
+function bcast(){
+  view.innerHTML = `<div class="card"><h3>הודעה לכל המשתמשים</h3>
+    <p class="mut">תופיע במסך ההתראות של כולם (עד 500 תווים).</p>
+    <textarea id="bt" maxlength="500" aria-label="טקסט ההודעה"></textarea>
+    <button id="bs" class="b pri">שליחה לכולם</button></div>`;
+  $('#bs').onclick = async () => {
+    const msg = $('#bt').value.trim(); if (!msg) return;
+    if (!confirm('לשלוח לכל המשתמשים?')) return;
+    const n = await rpc('admin_broadcast', { msg }); toast(`נשלח ל-${n} משתמשים`); $('#bt').value = '';
+  };
+}
+
+start();
+</script>
+</body>
+</html>
