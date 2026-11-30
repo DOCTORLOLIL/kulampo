@@ -555,4 +555,54 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get requestRejected => 'הבקשה הקודמת נדחתה. אפשר לשלוח שוב';
+
+  @override
+  String get fanMode => 'מצב אוהד';
+
+  @override
+  String get artistMode => 'מצב אומן';
+
+  @override
+  String get myPosts => 'פוסטים';
+
+  @override
+  String get fans => 'אוהדים';
+
+  @override
+  String get manage => 'ניהול';
+
+  @override
+  String get totalLikes => 'לייקים';
+
+  @override
+  String get followersLabel => 'עוקבים';
+
+  @override
+  String get nextEvent => 'ההופעה הבאה';
+
+  @override
+  String get promoTools => 'כלי קידום';
+
+  @override
+  String promoLocked(int count) {
+    return 'נפתח ב־1,000 עוקבים ($count/1000)';
+  }
+
+  @override
+  String get pageSettings => 'הגדרות הדף';
+
+  @override
+  String get personalSettings => 'החשבון שלי';
+
+  @override
+  String get choosePage => 'בחירת דף';
+
+  @override
+  String get getTheApp => 'הורדת האפליקציה';
+
+  @override
+  String get scanToDownload => 'סרקו עם הטלפון כדי להוריד את Kulampo';
+
+  @override
+  String get writeNewPost => 'כתיבת פוסט חדש';
 }

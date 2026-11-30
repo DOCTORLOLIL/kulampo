@@ -1,11 +1,11 @@
 {
-    "name": "kulampo",
-    "short_name": "kulampo",
+    "name": "Kulampo",
+    "short_name": "Kulampo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#4A0FB0",
+    "theme_color": "#7B2FF7",
+    "description": "Kulampo – all your favorite artists in one place",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

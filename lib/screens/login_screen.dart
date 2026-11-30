@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../l10n/app_localizations.dart';
 import '../supabase_config.dart';
+import '../widgets/get_app.dart';
 import '../widgets/language_picker.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -30,7 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
         final res = await _db.auth.signUp(
           email: _email.text.trim(),
           password: _password.text,
-          emailRedirectTo: authRedirect,
+          emailRedirectTo: kIsWeb ? null : authRedirect,
         );
         if (res.session == null) _msg(t.checkEmail);
       } else {
@@ -48,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _google() async {
     try {
-      await _db.auth.signInWithOAuth(OAuthProvider.google, redirectTo: authRedirect);
+      await _db.auth.signInWithOAuth(OAuthProvider.google, redirectTo: kIsWeb ? null : authRedirect);
     } catch (_) {
       if (mounted) _msg(AppLocalizations.of(context)!.errorGeneric);
     }
@@ -123,6 +125,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: () => setState(() => _signUp = !_signUp),
                       child: Text(_signUp ? t.haveAccount : t.noAccount),
                     ),
+                    const SizedBox(height: 16),
+                    const Center(child: GetAppCard()),
                   ],
                 ),
               ),

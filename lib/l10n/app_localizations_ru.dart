@@ -558,4 +558,54 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get requestRejected =>
       'Предыдущий запрос отклонён. Можно отправить снова';
+
+  @override
+  String get fanMode => 'Режим фаната';
+
+  @override
+  String get artistMode => 'Режим артиста';
+
+  @override
+  String get myPosts => 'Посты';
+
+  @override
+  String get fans => 'Фанаты';
+
+  @override
+  String get manage => 'Управление';
+
+  @override
+  String get totalLikes => 'Лайки';
+
+  @override
+  String get followersLabel => 'Подписчики';
+
+  @override
+  String get nextEvent => 'Следующее событие';
+
+  @override
+  String get promoTools => 'Инструменты продвижения';
+
+  @override
+  String promoLocked(int count) {
+    return 'Откроется при 1000 подписчиков ($count/1000)';
+  }
+
+  @override
+  String get pageSettings => 'Настройки страницы';
+
+  @override
+  String get personalSettings => 'Мой аккаунт';
+
+  @override
+  String get choosePage => 'Выбрать страницу';
+
+  @override
+  String get getTheApp => 'Скачать приложение';
+
+  @override
+  String get scanToDownload => 'Отсканируйте телефоном, чтобы скачать Kulampo';
+
+  @override
+  String get writeNewPost => 'Написать пост';
 }

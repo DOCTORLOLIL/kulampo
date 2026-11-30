@@ -559,4 +559,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get requestRejected =>
       'Previous request was declined. You can try again';
+
+  @override
+  String get fanMode => 'Fan mode';
+
+  @override
+  String get artistMode => 'Artist mode';
+
+  @override
+  String get myPosts => 'Posts';
+
+  @override
+  String get fans => 'Fans';
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String get totalLikes => 'Likes';
+
+  @override
+  String get followersLabel => 'Followers';
+
+  @override
+  String get nextEvent => 'Next event';
+
+  @override
+  String get promoTools => 'Promotion tools';
+
+  @override
+  String promoLocked(int count) {
+    return 'Unlocks at 1,000 followers ($count/1000)';
+  }
+
+  @override
+  String get pageSettings => 'Page settings';
+
+  @override
+  String get personalSettings => 'My account';
+
+  @override
+  String get choosePage => 'Choose page';
+
+  @override
+  String get getTheApp => 'Get the app';
+
+  @override
+  String get scanToDownload => 'Scan with your phone to get Kulampo';
+
+  @override
+  String get writeNewPost => 'Write a new post';
 }

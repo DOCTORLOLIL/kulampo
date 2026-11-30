@@ -176,5 +176,21 @@
   "proofHint": "Например, подтверждённый Instagram или YouTube. Добавьте «Kulampo» в био",
   "requestSent": "Запрос отправлен",
   "requestPending": "Запрос на рассмотрении",
-  "requestRejected": "Предыдущий запрос отклонён. Можно отправить снова"
+  "requestRejected": "Предыдущий запрос отклонён. Можно отправить снова",
+  "fanMode": "Режим фаната",
+  "artistMode": "Режим артиста",
+  "myPosts": "Посты",
+  "fans": "Фанаты",
+  "manage": "Управление",
+  "totalLikes": "Лайки",
+  "followersLabel": "Подписчики",
+  "nextEvent": "Следующее событие",
+  "promoTools": "Инструменты продвижения",
+  "promoLocked": "Откроется при 1000 подписчиков ({count}/1000)",
+  "pageSettings": "Настройки страницы",
+  "personalSettings": "Мой аккаунт",
+  "choosePage": "Выбрать страницу",
+  "getTheApp": "Скачать приложение",
+  "scanToDownload": "Отсканируйте телефоном, чтобы скачать Kulampo",
+  "writeNewPost": "Написать пост"
 }

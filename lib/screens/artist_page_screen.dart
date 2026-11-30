@@ -22,8 +22,11 @@ import 'verification_screen.dart';
 
 /// Public artist page: cover, avatar, name, category, bio, links, tabs.
 class ArtistPageScreen extends StatefulWidget {
-  const ArtistPageScreen({super.key, required this.artistId});
+  const ArtistPageScreen({super.key, required this.artistId, this.embedded = false});
   final String artistId;
+
+  /// Inside the artist menu: no app bar / FAB (the shell has its own).
+  final bool embedded;
   @override
   State<ArtistPageScreen> createState() => _ArtistPageScreenState();
 }
@@ -73,7 +76,7 @@ class _ArtistPageScreenState extends State<ArtistPageScreen> {
         return DefaultTabController(
           length: 3,
           child: Scaffold(
-            appBar: AppBar(
+            appBar: widget.embedded ? null : AppBar(
               title: Text(a['name']),
               actions: [
                 if (can(a, 'page'))
@@ -194,6 +197,19 @@ class _ArtistPageScreenState extends State<ArtistPageScreen> {
                           ]);
                         },
                       ),
+                    if (widget.embedded && can(a, 'page'))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            final changed = await Navigator.push<bool>(
+                                context, MaterialPageRoute(builder: (_) => ArtistEditScreen(artist: a)));
+                            if (changed == true) setState(() => _artist = loadArtist(widget.artistId));
+                          },
+                          icon: const Icon(Icons.edit),
+                          label: Text(t.editPage),
+                        ),
+                      ),
                     if ((a['bio'] ?? '').toString().isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
@@ -217,11 +233,11 @@ class _ArtistPageScreenState extends State<ArtistPageScreen> {
               ],
               body: TabBarView(children: [
                 PostList(key: _postsKey, loader: () => loadArtistPosts(a['id'] as String)),
-                _ArtistEvents(artistId: a['id'] as String, isOwner: can(a, 'events')),
+                ArtistEventsList(artistId: a['id'] as String, isOwner: can(a, 'events')),
                 FanGroup(artist: a, isOwner: can(a, 'moderate')),
               ]),
             ),
-            floatingActionButton: can(a, 'posts')
+            floatingActionButton: !widget.embedded && can(a, 'posts')
                 ? FloatingActionButton.extended(
                     onPressed: () async {
                       final ok = await Navigator.push<bool>(context,
@@ -239,15 +255,15 @@ class _ArtistPageScreenState extends State<ArtistPageScreen> {
   }
 }
 
-class _ArtistEvents extends StatefulWidget {
-  const _ArtistEvents({required this.artistId, required this.isOwner});
+class ArtistEventsList extends StatefulWidget {
+  const ArtistEventsList({super.key, required this.artistId, required this.isOwner});
   final String artistId;
   final bool isOwner;
   @override
-  State<_ArtistEvents> createState() => _ArtistEventsState();
+  State<ArtistEventsList> createState() => ArtistEventsListState();
 }
 
-class _ArtistEventsState extends State<_ArtistEvents> {
+class ArtistEventsListState extends State<ArtistEventsList> {
   late Future<List<Map<String, dynamic>>> _list = loadArtistEvents(widget.artistId);
   void _reload() => setState(() => _list = loadArtistEvents(widget.artistId));
 

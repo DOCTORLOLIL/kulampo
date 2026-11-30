@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../data/artists.dart';
+import '../app_state.dart';
 import '../data/team.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/notif_settings.dart';
-import 'artist_edit_screen.dart';
-import 'artist_page_screen.dart';
 import '../widgets/artist_widgets.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -62,17 +60,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  Future<void> _openMyPage() async {
-    final mine = await loadMyArtist();
-    if (!mounted) return;
-    if (mine == null) {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const ArtistEditScreen()));
-    } else {
-      await Navigator.push(context,
-          MaterialPageRoute(builder: (_) => ArtistPageScreen(artistId: mine['id'] as String)));
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
@@ -92,12 +79,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 16),
         const _TeamSection(),
         ListTile(leading: const Icon(Icons.badge_outlined), title: Text(t.role), subtitle: Text(role)),
-        if (widget.profile['role'] == 'artist')
+        if (widget.profile['role'] == 'artist' || myTeamRoles.isNotEmpty)
           ListTile(
-            leading: Icon(Icons.star, color: Theme.of(context).colorScheme.primary),
-            title: Text(t.myPage),
+            leading: Icon(Icons.mic, color: Theme.of(context).colorScheme.primary),
+            title: Text(t.artistMode),
             trailing: const Icon(Icons.chevron_right),
-            onTap: _openMyPage,
+            onTap: () {
+              Navigator.of(context).popUntil((r) => r.isFirst);
+              artistMode.value = true;
+            },
           ),
         ListTile(leading: const Icon(Icons.language), title: Text(t.language), trailing: const LanguagePicker()),
         const MyRegionTile(),

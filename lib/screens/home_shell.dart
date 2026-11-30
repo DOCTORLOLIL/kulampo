@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app_state.dart';
 import '../data/notifications.dart';
+import '../widgets/get_app.dart';
 
 import '../l10n/app_localizations.dart';
 import 'discover_screen.dart';
@@ -14,7 +16,8 @@ import 'profile_screen.dart';
 
 /// Main app frame with the bottom menu. Tabs are placeholders until later stages.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.profile, required this.onProfileChanged});
+  const HomeShell({super.key, required this.profile, required this.onProfileChanged, this.canSwitchToArtist = false});
+  final bool canSwitchToArtist;
   final Map<String, dynamic> profile;
   final VoidCallback onProfileChanged;
   @override
@@ -67,6 +70,13 @@ class _HomeShellState extends State<HomeShell> {
       appBar: AppBar(
         title: Text(titles[_tab]),
         actions: [
+          const GetAppButton(),
+          if (widget.canSwitchToArtist)
+            IconButton(
+              tooltip: t.artistMode,
+              icon: const Icon(Icons.mic_none),
+              onPressed: () => artistMode.value = true,
+            ),
           IconButton(
             tooltip: t.notifications,
             onPressed: _openNotifications,

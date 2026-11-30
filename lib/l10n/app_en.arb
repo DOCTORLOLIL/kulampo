@@ -176,5 +176,21 @@
   "proofHint": "e.g. verified Instagram or YouTube. Tip: add \"Kulampo\" to its bio",
   "requestSent": "Request sent for review",
   "requestPending": "Request under review",
-  "requestRejected": "Previous request was declined. You can try again"
+  "requestRejected": "Previous request was declined. You can try again",
+  "fanMode": "Fan mode",
+  "artistMode": "Artist mode",
+  "myPosts": "Posts",
+  "fans": "Fans",
+  "manage": "Manage",
+  "totalLikes": "Likes",
+  "followersLabel": "Followers",
+  "nextEvent": "Next event",
+  "promoTools": "Promotion tools",
+  "promoLocked": "Unlocks at 1,000 followers ({count}/1000)",
+  "pageSettings": "Page settings",
+  "personalSettings": "My account",
+  "choosePage": "Choose page",
+  "getTheApp": "Get the app",
+  "scanToDownload": "Scan with your phone to get Kulampo",
+  "writeNewPost": "Write a new post"
 }

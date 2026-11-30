@@ -556,4 +556,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requestRejected => 'تم رفض الطلب السابق. يمكنك المحاولة مجدداً';
+
+  @override
+  String get fanMode => 'وضع المعجب';
+
+  @override
+  String get artistMode => 'وضع الفنان';
+
+  @override
+  String get myPosts => 'المنشورات';
+
+  @override
+  String get fans => 'المعجبون';
+
+  @override
+  String get manage => 'الإدارة';
+
+  @override
+  String get totalLikes => 'إعجابات';
+
+  @override
+  String get followersLabel => 'متابعون';
+
+  @override
+  String get nextEvent => 'العرض القادم';
+
+  @override
+  String get promoTools => 'أدوات الترويج';
+
+  @override
+  String promoLocked(int count) {
+    return 'يُفتح عند 1000 متابع ($count/1000)';
+  }
+
+  @override
+  String get pageSettings => 'إعدادات الصفحة';
+
+  @override
+  String get personalSettings => 'حسابي';
+
+  @override
+  String get choosePage => 'اختيار الصفحة';
+
+  @override
+  String get getTheApp => 'حمّل التطبيق';
+
+  @override
+  String get scanToDownload => 'امسح بالهاتف لتحميل Kulampo';
+
+  @override
+  String get writeNewPost => 'كتابة منشور جديد';
 }

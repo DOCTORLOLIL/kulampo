@@ -176,5 +176,21 @@
   "proofHint": "مثلاً إنستغرام أو يوتيوب موثّق. أضف Kulampo إلى النبذة",
   "requestSent": "تم إرسال الطلب للمراجعة",
   "requestPending": "الطلب قيد المراجعة",
-  "requestRejected": "تم رفض الطلب السابق. يمكنك المحاولة مجدداً"
+  "requestRejected": "تم رفض الطلب السابق. يمكنك المحاولة مجدداً",
+  "fanMode": "وضع المعجب",
+  "artistMode": "وضع الفنان",
+  "myPosts": "المنشورات",
+  "fans": "المعجبون",
+  "manage": "الإدارة",
+  "totalLikes": "إعجابات",
+  "followersLabel": "متابعون",
+  "nextEvent": "العرض القادم",
+  "promoTools": "أدوات الترويج",
+  "promoLocked": "يُفتح عند 1000 متابع ({count}/1000)",
+  "pageSettings": "إعدادات الصفحة",
+  "personalSettings": "حسابي",
+  "choosePage": "اختيار الصفحة",
+  "getTheApp": "حمّل التطبيق",
+  "scanToDownload": "امسح بالهاتف لتحميل Kulampo",
+  "writeNewPost": "كتابة منشور جديد"
 }

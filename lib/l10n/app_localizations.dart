@@ -1165,6 +1165,102 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'הבקשה הקודמת נדחתה. אפשר לשלוח שוב'**
   String get requestRejected;
+
+  /// No description provided for @fanMode.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב אוהד'**
+  String get fanMode;
+
+  /// No description provided for @artistMode.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב אומן'**
+  String get artistMode;
+
+  /// No description provided for @myPosts.
+  ///
+  /// In he, this message translates to:
+  /// **'פוסטים'**
+  String get myPosts;
+
+  /// No description provided for @fans.
+  ///
+  /// In he, this message translates to:
+  /// **'אוהדים'**
+  String get fans;
+
+  /// No description provided for @manage.
+  ///
+  /// In he, this message translates to:
+  /// **'ניהול'**
+  String get manage;
+
+  /// No description provided for @totalLikes.
+  ///
+  /// In he, this message translates to:
+  /// **'לייקים'**
+  String get totalLikes;
+
+  /// No description provided for @followersLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'עוקבים'**
+  String get followersLabel;
+
+  /// No description provided for @nextEvent.
+  ///
+  /// In he, this message translates to:
+  /// **'ההופעה הבאה'**
+  String get nextEvent;
+
+  /// No description provided for @promoTools.
+  ///
+  /// In he, this message translates to:
+  /// **'כלי קידום'**
+  String get promoTools;
+
+  /// No description provided for @promoLocked.
+  ///
+  /// In he, this message translates to:
+  /// **'נפתח ב־1,000 עוקבים ({count}/1000)'**
+  String promoLocked(int count);
+
+  /// No description provided for @pageSettings.
+  ///
+  /// In he, this message translates to:
+  /// **'הגדרות הדף'**
+  String get pageSettings;
+
+  /// No description provided for @personalSettings.
+  ///
+  /// In he, this message translates to:
+  /// **'החשבון שלי'**
+  String get personalSettings;
+
+  /// No description provided for @choosePage.
+  ///
+  /// In he, this message translates to:
+  /// **'בחירת דף'**
+  String get choosePage;
+
+  /// No description provided for @getTheApp.
+  ///
+  /// In he, this message translates to:
+  /// **'הורדת האפליקציה'**
+  String get getTheApp;
+
+  /// No description provided for @scanToDownload.
+  ///
+  /// In he, this message translates to:
+  /// **'סרקו עם הטלפון כדי להוריד את Kulampo'**
+  String get scanToDownload;
+
+  /// No description provided for @writeNewPost.
+  ///
+  /// In he, this message translates to:
+  /// **'כתיבת פוסט חדש'**
+  String get writeNewPost;
 }
 
 class _AppLocalizationsDelegate

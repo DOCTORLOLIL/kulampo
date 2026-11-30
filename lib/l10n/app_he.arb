@@ -228,5 +228,28 @@
         "type": "String"
       }
     }
+  },
+  "fanMode": "מצב אוהד",
+  "artistMode": "מצב אומן",
+  "myPosts": "פוסטים",
+  "fans": "אוהדים",
+  "manage": "ניהול",
+  "totalLikes": "לייקים",
+  "followersLabel": "עוקבים",
+  "nextEvent": "ההופעה הבאה",
+  "promoTools": "כלי קידום",
+  "promoLocked": "נפתח ב־1,000 עוקבים ({count}/1000)",
+  "pageSettings": "הגדרות הדף",
+  "personalSettings": "החשבון שלי",
+  "choosePage": "בחירת דף",
+  "getTheApp": "הורדת האפליקציה",
+  "scanToDownload": "סרקו עם הטלפון כדי להוריד את Kulampo",
+  "writeNewPost": "כתיבת פוסט חדש",
+  "@promoLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

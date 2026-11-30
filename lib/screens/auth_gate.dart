@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app_state.dart';
 import '../data/team.dart';
+import 'artist_shell.dart';
 import 'home_shell.dart';
 import 'login_screen.dart';
 import 'pick_artists_screen.dart';
@@ -56,7 +57,13 @@ class _AuthGateState extends State<AuthGate> {
             final role = snap.data?['role'] as String?;
             if (role == null) return RoleScreen(onDone: _reload);
             if (snap.data?['onboarded'] != true) return PickArtistsScreen(onDone: _reload);
-            return HomeShell(profile: snap.data!, onProfileChanged: _reload);
+            final hasArtistAccess = role == 'artist' || myTeamRoles.isNotEmpty;
+            return ValueListenableBuilder<bool>(
+              valueListenable: artistMode,
+              builder: (context, artist, _) => hasArtistAccess && artist
+                  ? ArtistShell(profile: snap.data!, onProfileChanged: _reload)
+                  : HomeShell(profile: snap.data!, onProfileChanged: _reload, canSwitchToArtist: hasArtistAccess),
+            );
           },
         );
       },

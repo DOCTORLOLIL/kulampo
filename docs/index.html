@@ -28,6 +28,7 @@
   <h1>Kulampo<span class="dot">.</span></h1>
   <p id="tagline"></p>
   <span class="soon" id="soon"></span>
+  <p><a id="web" href="/app/" style="color:#fff;font-weight:700"></a></p>
   <nav aria-label="Language">
     <button data-l="he">עברית</button>
     <button data-l="en">English</button>
@@ -39,16 +40,16 @@
 <footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a></footer>
 <script>
 const T = {
-  he:{dir:"rtl",t:"כל האומנים שאתה אוהב, במקום אחד. עדכונים, הופעות וקהילת אוהדים.",s:"בקרוב",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
-  en:{dir:"ltr",t:"All the artists you love, in one place. Updates, shows and a fan community.",s:"Coming soon",b:"A bulu.ltd project",a:"Accessibility statement"},
-  ar:{dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد. تحديثات، عروض ومجتمع معجبين.",s:"قريباً",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
-  fr:{dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit. Actus, concerts et communauté de fans.",s:"Bientôt",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
-  ru:{dir:"ltr",t:"Все любимые артисты в одном месте. Новости, концерты и сообщество фанатов.",s:"Скоро",b:"Проект bulu.ltd",a:"Заявление о доступности"}
+  he:{w:"לגרסת הדפדפן ←",dir:"rtl",t:"כל האומנים שאתה אוהב, במקום אחד. עדכונים, הופעות וקהילת אוהדים.",s:"בקרוב",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
+  en:{w:"Open in browser →",dir:"ltr",t:"All the artists you love, in one place. Updates, shows and a fan community.",s:"Coming soon",b:"A bulu.ltd project",a:"Accessibility statement"},
+  ar:{w:"افتح في المتصفح ←",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد. تحديثات، عروض ومجتمع معجبين.",s:"قريباً",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
+  fr:{w:"Ouvrir dans le navigateur →",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit. Actus, concerts et communauté de fans.",s:"Bientôt",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
+  ru:{w:"Открыть в браузере →",dir:"ltr",t:"Все любимые артисты в одном месте. Новости, концерты и сообщество фанатов.",s:"Скоро",b:"Проект bulu.ltd",a:"Заявление о доступности"}
 };
 function setLang(l){
   const x=T[l]||T.en;
   document.documentElement.lang=l; document.documentElement.dir=x.dir;
-  tagline.textContent=x.t; soon.textContent=x.s; by.textContent=x.b; acc.textContent=x.a;
+  tagline.textContent=x.t; soon.textContent=x.s; by.textContent=x.b; acc.textContent=x.a; web.textContent=x.w;
   document.title="Kulampo – "+x.s;
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
   try{localStorage.setItem("lang",l);}catch(e){}
