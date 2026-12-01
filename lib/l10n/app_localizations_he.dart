@@ -699,4 +699,16 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get editTextOnly => 'בעריכה אפשר לשנות רק את הטקסט';
+
+  @override
+  String get privacyPolicy => 'מדיניות פרטיות';
+
+  @override
+  String get termsOfUse => 'תנאי שימוש';
+
+  @override
+  String get agreeTerms => 'בהרשמה אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות';
+
+  @override
+  String get openPhoto => 'פתיחת התמונה';
 }

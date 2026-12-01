@@ -705,4 +705,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get editTextOnly => 'Можно изменить только текст';
+
+  @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get termsOfUse => 'Условия использования';
+
+  @override
+  String get agreeTerms =>
+      'Регистрируясь, вы соглашаетесь с Условиями и Политикой конфиденциальности';
+
+  @override
+  String get openPhoto => 'Открыть фото';
 }

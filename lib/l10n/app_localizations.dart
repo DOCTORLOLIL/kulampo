@@ -1447,6 +1447,30 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'בעריכה אפשר לשנות רק את הטקסט'**
   String get editTextOnly;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In he, this message translates to:
+  /// **'מדיניות פרטיות'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In he, this message translates to:
+  /// **'תנאי שימוש'**
+  String get termsOfUse;
+
+  /// No description provided for @agreeTerms.
+  ///
+  /// In he, this message translates to:
+  /// **'בהרשמה אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות'**
+  String get agreeTerms;
+
+  /// No description provided for @openPhoto.
+  ///
+  /// In he, this message translates to:
+  /// **'פתיחת התמונה'**
+  String get openPhoto;
 }
 
 class _AppLocalizationsDelegate

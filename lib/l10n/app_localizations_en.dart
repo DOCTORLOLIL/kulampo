@@ -705,4 +705,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editTextOnly => 'Only the text can be edited';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
+  String get agreeTerms =>
+      'By signing up you agree to the Terms of use and the Privacy policy';
+
+  @override
+  String get openPhoto => 'Open photo';
 }

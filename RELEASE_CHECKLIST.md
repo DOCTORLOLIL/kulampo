@@ -22,7 +22,7 @@
 - [ ] Google sign-in: production OAuth client + SHA-1 of the upload key
 - [ ] Supabase: turn "Confirm email" back ON, custom SMTP for auth emails
 - [ ] SMS provider in Supabase + set requirePhoneVerificationForArtists = true
-- [ ] Push notifications (Firebase)
+- [x] Push notifications (Firebase, Android) — iOS needs APNs key later
 - [ ] TalkBack test on main screens (fan + artist menus), large font size test
 - [ ] Check all 5 languages incl. RTL (he, ar)
 - [ ] Remove test data (test posts / events / group messages) from the database

@@ -709,4 +709,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editTextOnly => 'Seul le texte peut être modifié';
+
+  @override
+  String get privacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get termsOfUse => 'Conditions d\'utilisation';
+
+  @override
+  String get agreeTerms =>
+      'En vous inscrivant, vous acceptez les Conditions et la Politique de confidentialité';
+
+  @override
+  String get openPhoto => 'Ouvrir la photo';
 }

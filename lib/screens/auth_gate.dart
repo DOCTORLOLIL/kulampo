@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app_state.dart';
 import '../data/team.dart';
+import '../push.dart';
 import 'artist_shell.dart';
 import 'home_shell.dart';
 import 'login_screen.dart';
@@ -28,6 +29,7 @@ class _AuthGateState extends State<AuthGate> {
         .eq('id', id)
         .maybeSingle();
     if (p != null) p['phone'] = await _db.rpc('my_phone');
+    initPush(); // phone only; asks permission once
     try {
       await refreshMyTeamRoles();
     } catch (_) {}

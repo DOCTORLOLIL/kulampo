@@ -701,4 +701,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editTextOnly => 'يمكن تعديل النص فقط';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get termsOfUse => 'شروط الاستخدام';
+
+  @override
+  String get agreeTerms => 'بالتسجيل توافق على شروط الاستخدام وسياسة الخصوصية';
+
+  @override
+  String get openPhoto => 'فتح الصورة';
 }

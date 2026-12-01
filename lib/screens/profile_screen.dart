@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../data/team.dart';
+import '../push.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/legal_links.dart';
@@ -111,7 +112,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ListTile(
           leading: const Icon(Icons.logout),
           title: Text(t.logout),
-          onTap: () => _db.auth.signOut(),
+          onTap: () async {
+            await removePushToken();
+            await _db.auth.signOut();
+          },
         ),
         ListTile(
           leading: Icon(Icons.delete_forever, color: Theme.of(context).colorScheme.error),

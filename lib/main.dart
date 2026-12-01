@@ -22,6 +22,7 @@ class MyApp extends StatelessWidget {
       valueListenable: appLocale,
       builder: (context, locale, _) => MaterialApp(
         debugShowCheckedModeBanner: false,
+        navigatorKey: navigatorKey,
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
