@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kulampo – בקרוב</title>
+<title>Kulampo</title>
 <meta name="description" content="Kulampo – all your favorite artists in one place. Coming soon.">
 <style>
   :root { color-scheme: light dark; }
@@ -14,7 +14,7 @@
   h1 { font-size: clamp(3rem, 12vw, 6rem); margin:0; letter-spacing:2px; }
   .dot { color:#FFC93C; }
   p { font-size: 1.35rem; max-width: 34ch; line-height:1.5; margin:16px auto; }
-  .soon { display:inline-block; background:#FFC93C; color:#1a0040; font-weight:700; padding:10px 22px; border-radius:999px; font-size:1.1rem; }
+  .soon { display:inline-block; text-decoration:none; min-height:48px; line-height:28px; background:#FFC93C; color:#1a0040; font-weight:700; padding:10px 22px; border-radius:999px; font-size:1.1rem; }
   nav { margin-top:32px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
   button { min-width:48px; min-height:48px; padding:0 14px; border-radius:12px; border:2px solid #fff; background:transparent; color:#fff; font-size:1rem; cursor:pointer; }
   button[aria-pressed="true"] { background:#fff; color:#4A0FB0; font-weight:700; }
@@ -27,7 +27,7 @@
 <main>
   <h1>Kulampo<span class="dot">.</span></h1>
   <p id="tagline"></p>
-  <span class="soon" id="soon"></span>
+  <a class="soon" id="soon" href="/download/"></a>
   <p><a id="web" href="/app/" style="color:#fff;font-weight:700"></a></p>
   <nav aria-label="Language">
     <button data-l="he">עברית</button>
@@ -40,17 +40,17 @@
 <footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a></footer>
 <script>
 const T = {
-  he:{w:"לגרסת הדפדפן ←",dir:"rtl",t:"כל האומנים שאתה אוהב, במקום אחד. עדכונים, הופעות וקהילת אוהדים.",s:"בקרוב",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
-  en:{w:"Open in browser →",dir:"ltr",t:"All the artists you love, in one place. Updates, shows and a fan community.",s:"Coming soon",b:"A bulu.ltd project",a:"Accessibility statement"},
-  ar:{w:"افتح في المتصفح ←",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد. تحديثات، عروض ومجتمع معجبين.",s:"قريباً",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
-  fr:{w:"Ouvrir dans le navigateur →",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit. Actus, concerts et communauté de fans.",s:"Bientôt",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
-  ru:{w:"Открыть в браузере →",dir:"ltr",t:"Все любимые артисты в одном месте. Новости, концерты и сообщество фанатов.",s:"Скоро",b:"Проект bulu.ltd",a:"Заявление о доступности"}
+  he:{w:"לגרסת הדפדפן ←",dir:"rtl",t:"כל האומנים שאתה אוהב, במקום אחד. עדכונים, הופעות וקהילת אוהדים.",s:"⬇️ הורדת האפליקציה",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
+  en:{w:"Open in browser →",dir:"ltr",t:"All the artists you love, in one place. Updates, shows and a fan community.",s:"⬇️ Get the app",b:"A bulu.ltd project",a:"Accessibility statement"},
+  ar:{w:"افتح في المتصفح ←",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد. تحديثات، عروض ومجتمع معجبين.",s:"⬇️ حمّل التطبيق",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
+  fr:{w:"Ouvrir dans le navigateur →",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit. Actus, concerts et communauté de fans.",s:"⬇️ Télécharger l'app",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
+  ru:{w:"Открыть в браузере →",dir:"ltr",t:"Все любимые артисты в одном месте. Новости, концерты и сообщество фанатов.",s:"⬇️ Скачать приложение",b:"Проект bulu.ltd",a:"Заявление о доступности"}
 };
 function setLang(l){
   const x=T[l]||T.en;
   document.documentElement.lang=l; document.documentElement.dir=x.dir;
   tagline.textContent=x.t; soon.textContent=x.s; by.textContent=x.b; acc.textContent=x.a; web.textContent=x.w;
-  document.title="Kulampo – "+x.s;
+  document.title="Kulampo";
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
   try{localStorage.setItem("lang",l);}catch(e){}
 }

@@ -14,7 +14,7 @@ Future<List<Map<String, dynamic>>> loadCategories() async =>
     List<Map<String, dynamic>>.from(await _db.from('categories').select().order('sort'));
 
 /// All pages I own (a user may own several).
-Future<List<Map<String, dynamic>>> loadMyArtists() async => List<Map<String, dynamic>>.from(await _db
+Future<List<Map<String, dynamic>>> loadMyOwnPages() async => List<Map<String, dynamic>>.from(await _db
     .from('artists')
     .select('*, categories(*)')
     .eq('owner_id', _db.auth.currentUser!.id)

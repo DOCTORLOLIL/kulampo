@@ -47,7 +47,7 @@ class _ArtistShellState extends State<ArtistShell> {
   /// My own page (if any) + pages I'm on the team of.
   Future<void> _load() async {
     setState(() => _loading = true);
-    final own = await loadMyArtists();
+    final own = await loadMyOwnPages();
     final team = await loadMyTeamArtists();
     _pages = [...own, ...team];
     final keep = _pages.where((p) => p['id'] == currentArtistId.value).firstOrNull;

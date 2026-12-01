@@ -10,4 +10,4 @@ final ValueNotifier<bool> artistMode = ValueNotifier<bool>(true);
 final ValueNotifier<String?> currentArtistId = ValueNotifier<String?>(null);
 
 /// Where the QR code points (store links will be added here at launch).
-const appDownloadUrl = 'https://kulampo.biz/download/';
+const appDownloadUrl = 'https://kulampo.biz/download/kulampo.apk';

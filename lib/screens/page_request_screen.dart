@@ -27,7 +27,7 @@ class _PageRequestScreenState extends State<PageRequestScreen> {
         .order('created_at', ascending: false)
         .limit(1)
         .maybeSingle();
-    return (last, await loadMyArtists());
+    return (last, await loadMyOwnPages());
   }
 
   void _snack(String s) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
