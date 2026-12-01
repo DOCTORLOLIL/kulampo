@@ -14,3 +14,6 @@
 - [ ] Supabase: custom SMTP for auth emails (default limit is very low)
 - [ ] Supabase: turn "Confirm email" back ON (turned off for development)
 - [ ] Replace temporary app icon: it uses Facebook/Instagram/YouTube/TikTok logos — stores reject other brands' logos
+- [ ] SMS provider in Supabase (Auth → Phone) + set requirePhoneVerificationForArtists = true
+- [ ] Privacy policy: phone number (stored privately, used for verification/contact only), location (not stored)
+- [ ] QR / download page: replace APK link with store links (appDownloadUrl in lib/app_state.dart)

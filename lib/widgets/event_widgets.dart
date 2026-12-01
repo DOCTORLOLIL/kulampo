@@ -41,14 +41,18 @@ class EventTile extends StatelessWidget {
       minVerticalPadding: 12,
       onTap: () => showEventSheet(context, event, onChanged: onChanged),
       leading: Container(
-        width: 52,
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        width: 56,
+        height: 56,
+        padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(12)),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+        // FittedBox keeps the date inside the badge even with large phone fonts.
+        child: FittedBox(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(DateFormat.MMM(lang).format(when), style: TextStyle(color: cs.onPrimaryContainer, fontSize: 12)),
           Text('${when.day}',
               style: TextStyle(color: cs.onPrimaryContainer, fontSize: 20, fontWeight: FontWeight.bold)),
-        ]),
+          ]),
+        ),
       ),
       title: Text(event['title'] as String),
       subtitle: Text(sub),

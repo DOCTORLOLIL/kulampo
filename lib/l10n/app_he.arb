@@ -251,5 +251,30 @@
         "type": "int"
       }
     }
-  }
+  },
+  "phone": "מספר טלפון",
+  "phoneHint": "לא יוצג לאף אחד",
+  "phoneInvalid": "מספר טלפון לא תקין",
+  "countryCode": "קידומת",
+  "verifyPhone": "אימות טלפון",
+  "phoneVerified": "הטלפון אומת",
+  "sendCode": "שליחת קוד ב־SMS",
+  "enterCode": "הקוד שקיבלתם",
+  "smsNotReady": "אימות ב־SMS עוד לא הופעל. נסו שוב בהמשך",
+  "codeWrong": "הקוד שגוי או שפג תוקפו",
+  "artistPhoneRequired": "כדי לפתוח דף אומן צריך לאמת טלפון",
+  "newPage": "דף אומן נוסף",
+  "pageRequest": "בקשה לדף נוסף",
+  "pageRequestIntro": "אפשר לפתוח עד 2 דפים. לדף נוסף צריך אישור. ספרו לנו בכמה משפטים למה אתם צריכים אותו",
+  "existingPages": "הדפים הקיימים שלכם",
+  "requestedName": "שם הדף החדש",
+  "reasonLabel": "למה צריך דף נוסף?",
+  "reasonTooShort": "כתבו לפחות משפט אחד",
+  "sendRequest": "שליחת הבקשה",
+  "requestApproved": "הבקשה אושרה! אפשר להקים את הדף",
+  "requestDeclined": "הבקשה לדף נוסף נדחתה",
+  "requestNeedsInfo": "ביקשנו עוד פרטים על הבקשה לדף נוסף",
+  "adminAsks": "שאלה מצוות Kulampo",
+  "yourAnswer": "התשובה שלכם",
+  "sendAnswer": "שליחת תשובה"
 }

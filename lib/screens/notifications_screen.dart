@@ -5,6 +5,7 @@ import '../data/notifications.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/artist_widgets.dart';
 import '../widgets/event_widgets.dart';
+import 'page_request_screen.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -47,8 +48,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 final unread = n['read_at'] == null;
                 final url = a['avatar_url'] as String?;
                 final isSystem = n['type'] == 'system';
-                final text = isSystem
-                    ? n['body'] as String? ?? ''
+                final body = n['body'] as String? ?? '';
+                final isPageReq = body.startsWith('page_request:');
+                final text = isPageReq
+                    ? switch (body) {
+                        'page_request:approved' => t.requestApproved,
+                        'page_request:rejected' => t.requestDeclined,
+                        _ => t.requestNeedsInfo,
+                      }
+                    : isSystem
+                    ? body
                     : n['type'] == 'event' && ev != null
                         ? t.notifNewEvent(name, ev['title'] as String)
                         : t.notifNewPost(name);
@@ -64,7 +73,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   subtitle: Text(DateFormat.MMMd(lang).add_Hm().format(DateTime.parse(n['created_at']).toLocal())),
                   trailing: isSystem ? null : Icon(n['type'] == 'event' ? Icons.event : Icons.article_outlined),
                   onTap: () {
-                    if (n['type'] == 'event' && ev != null) {
+                    if (isPageReq) {
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const PageRequestScreen()));
+                    } else if (n['type'] == 'event' && ev != null) {
                       showEventSheet(context, {...ev, 'artists': a});
                     } else if (a['id'] != null) {
                       openArtist(context, a['id'] as String);

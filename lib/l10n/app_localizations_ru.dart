@@ -608,4 +608,81 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get writeNewPost => 'Написать пост';
+
+  @override
+  String get phone => 'Номер телефона';
+
+  @override
+  String get phoneHint => 'Никому не показывается';
+
+  @override
+  String get phoneInvalid => 'Неверный номер';
+
+  @override
+  String get countryCode => 'Код';
+
+  @override
+  String get verifyPhone => 'Подтвердить телефон';
+
+  @override
+  String get phoneVerified => 'Телефон подтверждён';
+
+  @override
+  String get sendCode => 'Отправить код по SMS';
+
+  @override
+  String get enterCode => 'Полученный код';
+
+  @override
+  String get smsNotReady => 'SMS-подтверждение пока не работает';
+
+  @override
+  String get codeWrong => 'Неверный или просроченный код';
+
+  @override
+  String get artistPhoneRequired =>
+      'Подтвердите телефон, чтобы создать страницу';
+
+  @override
+  String get newPage => 'Ещё одна страница';
+
+  @override
+  String get pageRequest => 'Запрос ещё одной страницы';
+
+  @override
+  String get pageRequestIntro =>
+      'Можно открыть 2 страницы. Для ещё одной нужно одобрение. Объясните, зачем она нужна';
+
+  @override
+  String get existingPages => 'Ваши страницы';
+
+  @override
+  String get requestedName => 'Название новой страницы';
+
+  @override
+  String get reasonLabel => 'Зачем нужна ещё одна страница?';
+
+  @override
+  String get reasonTooShort => 'Напишите хотя бы одно предложение';
+
+  @override
+  String get sendRequest => 'Отправить запрос';
+
+  @override
+  String get requestApproved => 'Одобрено! Можно создать страницу';
+
+  @override
+  String get requestDeclined => 'Запрос на страницу отклонён';
+
+  @override
+  String get requestNeedsInfo => 'Нужны подробности по запросу страницы';
+
+  @override
+  String get adminAsks => 'Вопрос от команды Kulampo';
+
+  @override
+  String get yourAnswer => 'Ваш ответ';
+
+  @override
+  String get sendAnswer => 'Отправить ответ';
 }

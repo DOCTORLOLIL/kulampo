@@ -605,4 +605,80 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get writeNewPost => 'כתיבת פוסט חדש';
+
+  @override
+  String get phone => 'מספר טלפון';
+
+  @override
+  String get phoneHint => 'לא יוצג לאף אחד';
+
+  @override
+  String get phoneInvalid => 'מספר טלפון לא תקין';
+
+  @override
+  String get countryCode => 'קידומת';
+
+  @override
+  String get verifyPhone => 'אימות טלפון';
+
+  @override
+  String get phoneVerified => 'הטלפון אומת';
+
+  @override
+  String get sendCode => 'שליחת קוד ב־SMS';
+
+  @override
+  String get enterCode => 'הקוד שקיבלתם';
+
+  @override
+  String get smsNotReady => 'אימות ב־SMS עוד לא הופעל. נסו שוב בהמשך';
+
+  @override
+  String get codeWrong => 'הקוד שגוי או שפג תוקפו';
+
+  @override
+  String get artistPhoneRequired => 'כדי לפתוח דף אומן צריך לאמת טלפון';
+
+  @override
+  String get newPage => 'דף אומן נוסף';
+
+  @override
+  String get pageRequest => 'בקשה לדף נוסף';
+
+  @override
+  String get pageRequestIntro =>
+      'אפשר לפתוח עד 2 דפים. לדף נוסף צריך אישור. ספרו לנו בכמה משפטים למה אתם צריכים אותו';
+
+  @override
+  String get existingPages => 'הדפים הקיימים שלכם';
+
+  @override
+  String get requestedName => 'שם הדף החדש';
+
+  @override
+  String get reasonLabel => 'למה צריך דף נוסף?';
+
+  @override
+  String get reasonTooShort => 'כתבו לפחות משפט אחד';
+
+  @override
+  String get sendRequest => 'שליחת הבקשה';
+
+  @override
+  String get requestApproved => 'הבקשה אושרה! אפשר להקים את הדף';
+
+  @override
+  String get requestDeclined => 'הבקשה לדף נוסף נדחתה';
+
+  @override
+  String get requestNeedsInfo => 'ביקשנו עוד פרטים על הבקשה לדף נוסף';
+
+  @override
+  String get adminAsks => 'שאלה מצוות Kulampo';
+
+  @override
+  String get yourAnswer => 'התשובה שלכם';
+
+  @override
+  String get sendAnswer => 'שליחת תשובה';
 }

@@ -22,7 +22,12 @@ class _AuthGateState extends State<AuthGate> {
   String? _userId;
 
   Future<Map<String, dynamic>?> _load(String id) async {
-    final p = await _db.from('profiles').select().eq('id', id).maybeSingle();
+    final p = await _db
+        .from('profiles')
+        .select('id, display_name, avatar_url, role, language, region, onboarded, is_admin')
+        .eq('id', id)
+        .maybeSingle();
+    if (p != null) p['phone'] = await _db.rpc('my_phone');
     try {
       await refreshMyTeamRoles();
     } catch (_) {}
@@ -55,7 +60,9 @@ class _AuthGateState extends State<AuthGate> {
               return const Scaffold(body: Center(child: CircularProgressIndicator()));
             }
             final role = snap.data?['role'] as String?;
-            if (role == null) return RoleScreen(onDone: _reload);
+            if (role == null || snap.data?['phone'] == null) {
+              return RoleScreen(onDone: _reload, hasPhone: snap.data?['phone'] != null);
+            }
             if (snap.data?['onboarded'] != true) return PickArtistsScreen(onDone: _reload);
             final hasArtistAccess = role == 'artist' || myTeamRoles.isNotEmpty;
             return ValueListenableBuilder<bool>(

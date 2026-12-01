@@ -57,6 +57,7 @@
   <nav role="tablist" aria-label="אזורים">
     <button role="tab" data-t="dash">סקירה</button>
     <button role="tab" data-t="verify">וי כחול</button>
+    <button role="tab" data-t="pages">בקשות דפים</button>
     <button role="tab" data-t="reports">דיווחים</button>
     <button role="tab" data-t="users">משתמשים</button>
     <button role="tab" data-t="artists">אומנים</button>
@@ -100,7 +101,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
 function show(t){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   view.innerHTML = '<p class="mut">טוען…</p>';
-  ({ dash, verify, reports, users, artists, cats, words, bcast })[t]();
+  ({ dash, verify, pages, reports, users, artists, cats, words, bcast })[t]();
   view.focus();
 }
 
@@ -127,6 +128,43 @@ async function verify(){
   view.querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
     await rpc('admin_review_verification', { req: b.dataset.id, approve: b.dataset.a === '1', note: $('#n-' + b.dataset.id).value || null });
     toast(b.dataset.a === '1' ? 'אושר' : 'נדחה'); verify();
+  });
+}
+
+
+// ---------- extra page requests ----------
+const statusHe = { open:'ממתינה להחלטה', needs_info:'ממתינה לתשובת האומן' };
+async function pages(){
+  const list = await rpc('admin_page_requests');
+  if (!list?.length) { view.innerHTML = '<div class="card">אין בקשות פתוחות 🎉</div>'; return; }
+  view.innerHTML = list.map((r,i) => `
+    <div class="card">
+      <div class="row"><strong class="grow">${esc(r.display_name)} <span class="mut" dir="ltr">${esc(r.email)}</span></strong>
+        <span class="tag ${r.status === 'needs_info' ? 'red' : ''}">${statusHe[r.status]}</span><span class="mut">${date(r.created_at)}</span></div>
+      <h4>הדפים הקיימים</h4>
+      ${(r.pages ?? []).map(p => `<details class="quote"><summary><strong>${esc(p.name)}</strong> ${p.verified ? '✔️' : ''} · ${p.followers} עוקבים · ${p.posts} פוסטים · ${p.events} הופעות · נפתח ${date(p.created_at)}</summary>
+          ${p.bio ? `<p>${esc(p.bio)}</p>` : ''}
+          ${Object.entries(p.links ?? {}).map(([k,v]) => `<a href="${esc(String(v).startsWith('http') ? v : 'https://' + v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' · ')}
+        </details>`).join('')}
+      <h4>הדף המבוקש: ${esc(r.requested_name)}</h4>
+      <div class="quote"><strong>סיבה:</strong> ${esc(r.reason)}</div>
+      ${r.admin_question ? `<div class="quote"><strong>שאלת:</strong> ${esc(r.admin_question)}</div>` : ''}
+      ${r.user_answer ? `<div class="quote"><strong>תשובת האומן:</strong> ${esc(r.user_answer)}</div>` : ''}
+      <textarea id="pm-${i}" placeholder="טקסט לאומן: הערה (לאישור/דחייה) או שאלה (להרחבה/הבהרה)" style="min-height:60px"></textarea>
+      <div class="row">
+        <button class="b ok" data-i="${i}" data-a="approve">אישור ✓</button>
+        <button class="b bad" data-i="${i}" data-a="reject">דחייה</button>
+        <button class="b sec" data-i="${i}" data-a="expand">בקשת הרחבה</button>
+        <button class="b sec" data-i="${i}" data-a="question">שאלת הבהרה</button>
+      </div>
+    </div>`).join('');
+  view.querySelectorAll('button[data-a]').forEach(b => b.onclick = async () => {
+    const r = list[+b.dataset.i], a = b.dataset.a;
+    let msg = $('#pm-' + b.dataset.i).value.trim();
+    if (a === 'expand' && !msg) msg = 'אפשר לפרט יותר למה צריך את הדף הנוסף?';
+    if (a === 'question' && !msg) return toast('כתבו את השאלה בתיבה');
+    await rpc('admin_review_page_request', { req: r.id, action: a, msg: msg || null });
+    toast({ approve:'אושר', reject:'נדחה', expand:'נשלחה בקשת הרחבה', question:'השאלה נשלחה' }[a]); pages();
   });
 }
 
@@ -178,7 +216,7 @@ async function users(q=''){
   const list = await rpc('admin_users', { q });
   view.innerHTML = `<div class="card row"><input id="uq" class="grow" placeholder="חיפוש לפי מייל או שם" value="${esc(q)}"><button id="us" class="b pri">חיפוש</button></div>` +
     list.map(u => `<div class="card row">
-      <div class="grow"><strong>${esc(u.display_name)}</strong> <span class="mut" dir="ltr">${esc(u.email)}</span><br>
+      <div class="grow"><strong>${esc(u.display_name)}</strong> <span class="mut" dir="ltr">${esc(u.email)} · ${esc(u.phone ?? 'אין טלפון')}</span> ${u.phone_verified ? '<span class="tag">טלפון מאומת</span>' : ''}<br>
       <span class="tag">${u.role ?? '—'}</span> ${u.banned ? '<span class="tag red">חסום</span>' : ''} <span class="mut">${date(u.created_at)}</span></div>
       <button class="b ${u.banned ? 'sec' : 'bad'}" data-u="${u.id}" data-b="${u.banned ? 0 : 1}">${u.banned ? 'ביטול חסימה' : 'חסימה'}</button>
     </div>`).join('');

@@ -13,11 +13,15 @@ String categoryName(BuildContext context, Map<String, dynamic> c) {
 Future<List<Map<String, dynamic>>> loadCategories() async =>
     List<Map<String, dynamic>>.from(await _db.from('categories').select().order('sort'));
 
-Future<Map<String, dynamic>?> loadMyArtist() => _db
+/// All pages I own (a user may own several).
+Future<List<Map<String, dynamic>>> loadMyArtists() async => List<Map<String, dynamic>>.from(await _db
     .from('artists')
     .select('*, categories(*)')
     .eq('owner_id', _db.auth.currentUser!.id)
-    .maybeSingle();
+    .order('created_at'));
+
+/// Can I open another page without asking (2 free, more after approval)?
+Future<bool> canCreatePage() async => await _db.rpc('can_create_page') as bool;
 
 Future<Map<String, dynamic>?> loadArtist(String id) =>
     _db.from('artists').select('*, categories(*)').eq('id', id).maybeSingle();

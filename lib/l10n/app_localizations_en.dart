@@ -609,4 +609,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writeNewPost => 'Write a new post';
+
+  @override
+  String get phone => 'Phone number';
+
+  @override
+  String get phoneHint => 'Never shown to anyone';
+
+  @override
+  String get phoneInvalid => 'Invalid phone number';
+
+  @override
+  String get countryCode => 'Code';
+
+  @override
+  String get verifyPhone => 'Verify phone';
+
+  @override
+  String get phoneVerified => 'Phone verified';
+
+  @override
+  String get sendCode => 'Send code by SMS';
+
+  @override
+  String get enterCode => 'The code you received';
+
+  @override
+  String get smsNotReady =>
+      'SMS verification isn\'t active yet. Please try later';
+
+  @override
+  String get codeWrong => 'Wrong or expired code';
+
+  @override
+  String get artistPhoneRequired => 'Verify your phone to open an artist page';
+
+  @override
+  String get newPage => 'Another artist page';
+
+  @override
+  String get pageRequest => 'Request another page';
+
+  @override
+  String get pageRequestIntro =>
+      'You can open up to 2 pages. Another page needs approval. Tell us in a few sentences why you need it';
+
+  @override
+  String get existingPages => 'Your current pages';
+
+  @override
+  String get requestedName => 'Name of the new page';
+
+  @override
+  String get reasonLabel => 'Why do you need another page?';
+
+  @override
+  String get reasonTooShort => 'Please write at least one sentence';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get requestApproved => 'Approved! You can create the page';
+
+  @override
+  String get requestDeclined => 'Your request for another page was declined';
+
+  @override
+  String get requestNeedsInfo => 'We need more details about your page request';
+
+  @override
+  String get adminAsks => 'Question from the Kulampo team';
+
+  @override
+  String get yourAnswer => 'Your answer';
+
+  @override
+  String get sendAnswer => 'Send answer';
 }

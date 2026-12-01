@@ -2,22 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../l10n/app_localizations.dart';
+import '../widgets/phone_field.dart';
 
 class RoleScreen extends StatefulWidget {
-  const RoleScreen({super.key, required this.onDone});
+  const RoleScreen({super.key, required this.onDone, this.hasPhone = false});
   final VoidCallback onDone;
+  final bool hasPhone;
   @override
   State<RoleScreen> createState() => _RoleScreenState();
 }
 
 class _RoleScreenState extends State<RoleScreen> {
   bool _busy = false;
+  String _code = '+972';
+  final _number = TextEditingController();
 
   Future<void> _choose(String role) async {
+    final t = AppLocalizations.of(context)!;
+    String? phone;
+    if (!widget.hasPhone) {
+      phone = toE164(_code, _number.text);
+      if (phone == null) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.phoneInvalid)));
+        return;
+      }
+    }
     setState(() => _busy = true);
     final db = Supabase.instance.client;
     try {
-      await db.from('profiles').update({'role': role}).eq('id', db.auth.currentUser!.id);
+      await db.from('profiles').update({'role': role, 'phone': ?phone}).eq('id', db.auth.currentUser!.id);
       widget.onDone();
     } catch (_) {
       if (!mounted) return;
@@ -66,6 +79,10 @@ class _RoleScreenState extends State<RoleScreen> {
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineSmall),
                 const SizedBox(height: 24),
+                if (!widget.hasPhone) ...[
+                  PhoneField(code: _code, number: _number, onCodeChanged: (c) => setState(() => _code = c)),
+                  const SizedBox(height: 16),
+                ],
                 _card(Icons.favorite, t.iAmFan, t.fanDesc, 'fan'),
                 const SizedBox(height: 12),
                 _card(Icons.mic, t.iAmArtist, t.artistDesc, 'artist'),

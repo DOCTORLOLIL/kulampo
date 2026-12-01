@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulampo – הורדה והרשמה</title>
+<meta name="description" content="Download Kulampo for Android or sign up in your browser.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif; text-align:center; padding:24px;
+    background: linear-gradient(135deg,#4A0FB0 0%,#7B2FF7 55%,#FF3D8B 100%); color:#fff; }
+  h1 { font-size: clamp(2.6rem, 10vw, 4.5rem); margin:0; }
+  .dot { color:#FFC93C; }
+  p { font-size:1.15rem; max-width:36ch; line-height:1.5; margin:8px auto; }
+  .btns { display:flex; flex-direction:column; gap:14px; width:100%; max-width:360px; margin-top:16px; }
+  a.btn { display:flex; align-items:center; justify-content:center; gap:10px; min-height:60px; border-radius:16px; font-size:1.2rem; font-weight:700; text-decoration:none; }
+  .apk { background:#FFC93C; color:#1a0040; }
+  .web { background:#fff; color:#4A0FB0; }
+  .note { font-size:.95rem; opacity:.95; background:#ffffff22; padding:10px 14px; border-radius:12px; max-width:420px; }
+  nav { margin-top:20px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  nav button { min-width:48px; min-height:48px; padding:0 14px; border-radius:12px; border:2px solid #fff; background:transparent; color:#fff; font-size:1rem; cursor:pointer; }
+  nav button[aria-pressed="true"] { background:#fff; color:#4A0FB0; font-weight:700; }
+  a:focus-visible, button:focus-visible { outline:3px solid #FFC93C; outline-offset:3px; }
+  footer { margin-top:24px; font-size:.95rem; } footer a { color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kulampo<span class="dot">.</span></h1>
+  <p id="tagline"></p>
+  <div class="btns">
+    <a class="btn apk" id="apk" href="kulampo.apk" download></a>
+    <a class="btn web" id="web" href="/app/"></a>
+  </div>
+  <p class="note" id="note"></p>
+  <nav aria-label="Language">
+    <button data-l="he">עברית</button><button data-l="en">English</button><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="ru">Русский</button>
+  </nav>
+</main>
+<footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a></footer>
+<script>
+const T = {
+  he:{dir:"rtl",t:"כל האומנים שאתם אוהבים, במקום אחד.",apk:"⬇️ הורדה לאנדרואיד (APK)",web:"📝 הרשמה בדפדפן",n:"אייפון? בינתיים משתמשים בגרסת הדפדפן. אנדרואיד: אחרי ההורדה צריך לאשר התקנה ממקור לא ידוע.",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
+  en:{dir:"ltr",t:"All the artists you love, in one place.",apk:"⬇️ Download for Android (APK)",web:"📝 Sign up in the browser",n:"iPhone? For now, use the browser version. Android: after downloading, allow installing from unknown sources.",b:"A bulu.ltd project",a:"Accessibility statement"},
+  ar:{dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد.",apk:"⬇️ تحميل لأندرويد (APK)",web:"📝 التسجيل عبر المتصفح",n:"آيفون؟ استخدم نسخة المتصفح حالياً. أندرويد: بعد التحميل اسمح بالتثبيت من مصادر غير معروفة.",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
+  fr:{dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit.",apk:"⬇️ Télécharger pour Android (APK)",web:"📝 S'inscrire dans le navigateur",n:"iPhone ? Utilisez pour l'instant la version navigateur. Android : autorisez l'installation depuis des sources inconnues.",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
+  ru:{dir:"ltr",t:"Все любимые артисты в одном месте.",apk:"⬇️ Скачать для Android (APK)",web:"📝 Регистрация в браузере",n:"iPhone? Пока используйте версию для браузера. Android: разрешите установку из неизвестных источников.",b:"Проект bulu.ltd",a:"Заявление о доступности"}
+};
+function setLang(l){
+  const x=T[l]||T.en;
+  document.documentElement.lang=l; document.documentElement.dir=x.dir;
+  tagline.textContent=x.t; apk.textContent=x.apk; web.textContent=x.web; note.textContent=x.n; by.textContent=x.b; acc.textContent=x.a;
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
+  try{localStorage.setItem("lang",l);}catch(e){}
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved=null; try{saved=localStorage.getItem("lang");}catch(e){}
+setLang(saved || (navigator.language||"he").slice(0,2));
+</script>
+</body>
+</html>

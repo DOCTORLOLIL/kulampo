@@ -606,4 +606,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get writeNewPost => 'كتابة منشور جديد';
+
+  @override
+  String get phone => 'رقم الهاتف';
+
+  @override
+  String get phoneHint => 'لن يظهر لأحد';
+
+  @override
+  String get phoneInvalid => 'رقم هاتف غير صالح';
+
+  @override
+  String get countryCode => 'الرمز';
+
+  @override
+  String get verifyPhone => 'تأكيد الهاتف';
+
+  @override
+  String get phoneVerified => 'تم تأكيد الهاتف';
+
+  @override
+  String get sendCode => 'إرسال رمز SMS';
+
+  @override
+  String get enterCode => 'الرمز الذي وصلك';
+
+  @override
+  String get smsNotReady => 'التحقق عبر SMS غير مفعّل بعد. حاول لاحقاً';
+
+  @override
+  String get codeWrong => 'رمز خاطئ أو منتهي';
+
+  @override
+  String get artistPhoneRequired => 'يجب تأكيد الهاتف لفتح صفحة فنان';
+
+  @override
+  String get newPage => 'صفحة فنان إضافية';
+
+  @override
+  String get pageRequest => 'طلب صفحة إضافية';
+
+  @override
+  String get pageRequestIntro =>
+      'يمكنك فتح صفحتين. الصفحة الإضافية تحتاج موافقة. أخبرنا لماذا تحتاجها';
+
+  @override
+  String get existingPages => 'صفحاتك الحالية';
+
+  @override
+  String get requestedName => 'اسم الصفحة الجديدة';
+
+  @override
+  String get reasonLabel => 'لماذا تحتاج صفحة إضافية؟';
+
+  @override
+  String get reasonTooShort => 'اكتب جملة واحدة على الأقل';
+
+  @override
+  String get sendRequest => 'إرسال الطلب';
+
+  @override
+  String get requestApproved => 'تمت الموافقة! يمكنك إنشاء الصفحة';
+
+  @override
+  String get requestDeclined => 'تم رفض طلب الصفحة الإضافية';
+
+  @override
+  String get requestNeedsInfo => 'نحتاج تفاصيل إضافية عن طلب الصفحة';
+
+  @override
+  String get adminAsks => 'سؤال من فريق Kulampo';
+
+  @override
+  String get yourAnswer => 'إجابتك';
+
+  @override
+  String get sendAnswer => 'إرسال الإجابة';
 }

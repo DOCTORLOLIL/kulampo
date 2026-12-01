@@ -8,12 +8,15 @@ import '../data/events.dart';
 import '../data/posts.dart';
 import '../data/team.dart';
 import '../l10n/app_localizations.dart';
+import '../supabase_config.dart';
 import '../theme.dart';
 import '../widgets/fan_group.dart';
 import '../widgets/get_app.dart';
 import '../widgets/post_widgets.dart';
 import 'artist_edit_screen.dart';
 import 'artist_page_screen.dart';
+import 'page_request_screen.dart';
+import 'phone_verify_screen.dart';
 import 'inbox_screen.dart';
 import 'post_composer_screen.dart';
 import 'profile_screen.dart';
@@ -44,14 +47,37 @@ class _ArtistShellState extends State<ArtistShell> {
   /// My own page (if any) + pages I'm on the team of.
   Future<void> _load() async {
     setState(() => _loading = true);
-    final own = await loadMyArtist();
+    final own = await loadMyArtists();
     final team = await loadMyTeamArtists();
-    _pages = [if (own != null) own, ...team];
+    _pages = [...own, ...team];
     final keep = _pages.where((p) => p['id'] == currentArtistId.value).firstOrNull;
     final pick = keep ?? (_pages.isNotEmpty ? _pages.first : null);
     currentArtistId.value = pick?['id'] as String?;
     _artist = pick == null ? null : await loadArtist(pick['id'] as String);
     if (mounted) setState(() => _loading = false);
+  }
+
+  /// Opens a new page if allowed; otherwise the request form for another page.
+  Future<void> _newPage() async {
+    final t = AppLocalizations.of(context)!;
+    final user = Supabase.instance.client.auth.currentUser;
+    if (requirePhoneVerificationForArtists && user?.phoneConfirmedAt == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.artistPhoneRequired)));
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const PhoneVerifyScreen()));
+      return;
+    }
+    if (await canCreatePage()) {
+      if (!mounted) return;
+      final ok = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const ArtistEditScreen()));
+      if (ok == true) {
+        currentArtistId.value = null;
+        await _load();
+        if (_pages.isNotEmpty) _switchPage(_pages.where((p) => p['owner_id'] == user?.id).last['id'] as String);
+      }
+    } else {
+      if (!mounted) return;
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const PageRequestScreen()));
+    }
   }
 
   Future<void> _switchPage(String id) async {
@@ -70,7 +96,7 @@ class _ArtistShellState extends State<ArtistShell> {
     if (_loading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (a == null) {
-      body = _CreatePagePrompt(onCreated: _load);
+      body = _CreatePagePrompt(onCreate: _newPage);
     } else {
       final id = a['id'] as String;
       body = switch (_tab) {
@@ -84,19 +110,27 @@ class _ArtistShellState extends State<ArtistShell> {
             profile: widget.profile,
             onProfileChanged: widget.onProfileChanged,
             onArtistChanged: () => _switchPage(id),
+            onNewPage: _newPage,
           ),
       };
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: _pages.length > 1 && a != null
+        title: a != null
             ? PopupMenuButton<String>(
                 tooltip: t.choosePage,
-                onSelected: _switchPage,
+                onSelected: (v) => v == '_new' ? _newPage() : _switchPage(v),
                 itemBuilder: (_) => [
                   for (final p in _pages)
                     CheckedPopupMenuItem(value: p['id'] as String, checked: p['id'] == a['id'], child: Text(p['name'] as String)),
+                  if (widget.profile['role'] == 'artist') ...[
+                    const PopupMenuDivider(),
+                    PopupMenuItem(
+                      value: '_new',
+                      child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.add), title: Text(t.newPage)),
+                    ),
+                  ],
                 ],
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Flexible(child: Text(a['name'] as String, overflow: TextOverflow.ellipsis)),
@@ -132,8 +166,8 @@ class _ArtistShellState extends State<ArtistShell> {
 }
 
 class _CreatePagePrompt extends StatelessWidget {
-  const _CreatePagePrompt({required this.onCreated});
-  final VoidCallback onCreated;
+  const _CreatePagePrompt({required this.onCreate});
+  final VoidCallback onCreate;
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
@@ -145,10 +179,7 @@ class _CreatePagePrompt extends StatelessWidget {
           Text(t.createPagePrompt, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),
           FilledButton.tonalIcon(
-            onPressed: () async {
-              final ok = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const ArtistEditScreen()));
-              if (ok == true) onCreated();
-            },
+            onPressed: onCreate,
             icon: const Icon(Icons.add),
             label: Text(t.createPage),
           ),
@@ -220,9 +251,10 @@ class _ManageTab extends StatefulWidget {
     required this.profile,
     required this.onProfileChanged,
     required this.onArtistChanged,
+    required this.onNewPage,
   });
   final Map<String, dynamic> artist, profile;
-  final VoidCallback onProfileChanged, onArtistChanged;
+  final VoidCallback onProfileChanged, onArtistChanged, onNewPage;
   @override
   State<_ManageTab> createState() => _ManageTabState();
 }
@@ -345,6 +377,24 @@ class _ManageTabState extends State<_ManageTab> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => VerificationScreen(artistId: a['id'] as String))),
+              ),
+          ]),
+        ),
+        Card(
+          child: Column(children: [
+            if (isOwner)
+              ListTile(
+                leading: const Icon(Icons.add_circle_outline),
+                title: Text(t.newPage),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: widget.onNewPage,
+              ),
+            if (Supabase.instance.client.auth.currentUser?.phoneConfirmedAt == null)
+              ListTile(
+                leading: const Icon(Icons.phone_iphone),
+                title: Text(t.verifyPhone),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PhoneVerifyScreen())),
               ),
           ]),
         ),

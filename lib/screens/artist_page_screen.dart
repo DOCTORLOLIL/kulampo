@@ -227,7 +227,11 @@ class _ArtistPageScreenState extends State<ArtistPageScreen> {
                             ),
                         ]),
                       ),
-                    TabBar(tabs: [Tab(text: t.posts), Tab(text: t.navEvents), Tab(text: t.fansGroup)]),
+                    TabBar(
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.center,
+                      tabs: [Tab(text: t.posts), Tab(text: t.navEvents), Tab(text: t.fansGroup)],
+                    ),
                   ]),
                 ),
               ],

@@ -611,4 +611,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get writeNewPost => 'Écrire une publication';
+
+  @override
+  String get phone => 'Numéro de téléphone';
+
+  @override
+  String get phoneHint => 'Jamais affiché';
+
+  @override
+  String get phoneInvalid => 'Numéro invalide';
+
+  @override
+  String get countryCode => 'Indicatif';
+
+  @override
+  String get verifyPhone => 'Vérifier le téléphone';
+
+  @override
+  String get phoneVerified => 'Téléphone vérifié';
+
+  @override
+  String get sendCode => 'Envoyer un code SMS';
+
+  @override
+  String get enterCode => 'Le code reçu';
+
+  @override
+  String get smsNotReady => 'La vérification par SMS n\'est pas encore active';
+
+  @override
+  String get codeWrong => 'Code erroné ou expiré';
+
+  @override
+  String get artistPhoneRequired =>
+      'Vérifiez votre téléphone pour ouvrir une page';
+
+  @override
+  String get newPage => 'Autre page artiste';
+
+  @override
+  String get pageRequest => 'Demander une autre page';
+
+  @override
+  String get pageRequestIntro =>
+      'Vous pouvez ouvrir 2 pages. Une page de plus nécessite une validation. Dites-nous pourquoi';
+
+  @override
+  String get existingPages => 'Vos pages actuelles';
+
+  @override
+  String get requestedName => 'Nom de la nouvelle page';
+
+  @override
+  String get reasonLabel => 'Pourquoi une page de plus ?';
+
+  @override
+  String get reasonTooShort => 'Écrivez au moins une phrase';
+
+  @override
+  String get sendRequest => 'Envoyer la demande';
+
+  @override
+  String get requestApproved => 'Approuvé ! Vous pouvez créer la page';
+
+  @override
+  String get requestDeclined => 'Demande de page refusée';
+
+  @override
+  String get requestNeedsInfo =>
+      'Nous avons besoin de précisions sur votre demande';
+
+  @override
+  String get adminAsks => 'Question de l\'équipe Kulampo';
+
+  @override
+  String get yourAnswer => 'Votre réponse';
+
+  @override
+  String get sendAnswer => 'Envoyer la réponse';
 }

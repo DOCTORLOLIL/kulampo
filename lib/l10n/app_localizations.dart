@@ -1261,6 +1261,156 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'כתיבת פוסט חדש'**
   String get writeNewPost;
+
+  /// No description provided for @phone.
+  ///
+  /// In he, this message translates to:
+  /// **'מספר טלפון'**
+  String get phone;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In he, this message translates to:
+  /// **'לא יוצג לאף אחד'**
+  String get phoneHint;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'מספר טלפון לא תקין'**
+  String get phoneInvalid;
+
+  /// No description provided for @countryCode.
+  ///
+  /// In he, this message translates to:
+  /// **'קידומת'**
+  String get countryCode;
+
+  /// No description provided for @verifyPhone.
+  ///
+  /// In he, this message translates to:
+  /// **'אימות טלפון'**
+  String get verifyPhone;
+
+  /// No description provided for @phoneVerified.
+  ///
+  /// In he, this message translates to:
+  /// **'הטלפון אומת'**
+  String get phoneVerified;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In he, this message translates to:
+  /// **'שליחת קוד ב־SMS'**
+  String get sendCode;
+
+  /// No description provided for @enterCode.
+  ///
+  /// In he, this message translates to:
+  /// **'הקוד שקיבלתם'**
+  String get enterCode;
+
+  /// No description provided for @smsNotReady.
+  ///
+  /// In he, this message translates to:
+  /// **'אימות ב־SMS עוד לא הופעל. נסו שוב בהמשך'**
+  String get smsNotReady;
+
+  /// No description provided for @codeWrong.
+  ///
+  /// In he, this message translates to:
+  /// **'הקוד שגוי או שפג תוקפו'**
+  String get codeWrong;
+
+  /// No description provided for @artistPhoneRequired.
+  ///
+  /// In he, this message translates to:
+  /// **'כדי לפתוח דף אומן צריך לאמת טלפון'**
+  String get artistPhoneRequired;
+
+  /// No description provided for @newPage.
+  ///
+  /// In he, this message translates to:
+  /// **'דף אומן נוסף'**
+  String get newPage;
+
+  /// No description provided for @pageRequest.
+  ///
+  /// In he, this message translates to:
+  /// **'בקשה לדף נוסף'**
+  String get pageRequest;
+
+  /// No description provided for @pageRequestIntro.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לפתוח עד 2 דפים. לדף נוסף צריך אישור. ספרו לנו בכמה משפטים למה אתם צריכים אותו'**
+  String get pageRequestIntro;
+
+  /// No description provided for @existingPages.
+  ///
+  /// In he, this message translates to:
+  /// **'הדפים הקיימים שלכם'**
+  String get existingPages;
+
+  /// No description provided for @requestedName.
+  ///
+  /// In he, this message translates to:
+  /// **'שם הדף החדש'**
+  String get requestedName;
+
+  /// No description provided for @reasonLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'למה צריך דף נוסף?'**
+  String get reasonLabel;
+
+  /// No description provided for @reasonTooShort.
+  ///
+  /// In he, this message translates to:
+  /// **'כתבו לפחות משפט אחד'**
+  String get reasonTooShort;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In he, this message translates to:
+  /// **'שליחת הבקשה'**
+  String get sendRequest;
+
+  /// No description provided for @requestApproved.
+  ///
+  /// In he, this message translates to:
+  /// **'הבקשה אושרה! אפשר להקים את הדף'**
+  String get requestApproved;
+
+  /// No description provided for @requestDeclined.
+  ///
+  /// In he, this message translates to:
+  /// **'הבקשה לדף נוסף נדחתה'**
+  String get requestDeclined;
+
+  /// No description provided for @requestNeedsInfo.
+  ///
+  /// In he, this message translates to:
+  /// **'ביקשנו עוד פרטים על הבקשה לדף נוסף'**
+  String get requestNeedsInfo;
+
+  /// No description provided for @adminAsks.
+  ///
+  /// In he, this message translates to:
+  /// **'שאלה מצוות Kulampo'**
+  String get adminAsks;
+
+  /// No description provided for @yourAnswer.
+  ///
+  /// In he, this message translates to:
+  /// **'התשובה שלכם'**
+  String get yourAnswer;
+
+  /// No description provided for @sendAnswer.
+  ///
+  /// In he, this message translates to:
+  /// **'שליחת תשובה'**
+  String get sendAnswer;
 }
 
 class _AppLocalizationsDelegate
