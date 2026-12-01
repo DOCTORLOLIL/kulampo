@@ -27,5 +27,5 @@
 - [ ] Check all 5 languages incl. RTL (he, ar)
 - [ ] Remove test data (test posts / events / group messages) from the database
 - [ ] QR / download page: switch to store links when published (appDownloadUrl in lib/app_state.dart)
-- [ ] Contact email in legal pages: confirm bulultd@gmail.com (tools/legal_content.py → run tools/make_legal.py)
+- [ ] Contact email ceo@kulampo.biz: set up Cloudflare Email Routing + Gmail "Send mail as"
 - [ ] Optional: lawyer review of privacy policy / terms before monetization (ads, promotion tools)

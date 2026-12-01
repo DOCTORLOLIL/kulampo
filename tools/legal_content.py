@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Content of the privacy policy and terms of use (5 languages). Run make_legal.py to rebuild the pages.
-EMAIL = "bulultd@gmail.com"
+EMAIL = "ceo@kulampo.biz"
 UPDATED = {"he": "1 בדצמבר 2026", "en": "December 1, 2026", "ar": "1 ديسمبر 2026", "fr": "1er décembre 2026", "ru": "1 декабря 2026"}
 
 PRIVACY = {
