@@ -1411,6 +1411,42 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'שליחת תשובה'**
   String get sendAnswer;
+
+  /// No description provided for @edit.
+  ///
+  /// In he, this message translates to:
+  /// **'עריכה'**
+  String get edit;
+
+  /// No description provided for @edited.
+  ///
+  /// In he, this message translates to:
+  /// **'נערך'**
+  String get edited;
+
+  /// No description provided for @editHint.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לתקן טעויות קטנות בלבד, עד 24 שעות מהפרסום'**
+  String get editHint;
+
+  /// No description provided for @editTooBig.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לתקן רק טעויות קטנות. לשינוי גדול כתבו חדש'**
+  String get editTooBig;
+
+  /// No description provided for @editWindowClosed.
+  ///
+  /// In he, this message translates to:
+  /// **'עברו 24 שעות, כבר אי אפשר לערוך'**
+  String get editWindowClosed;
+
+  /// No description provided for @editTextOnly.
+  ///
+  /// In he, this message translates to:
+  /// **'בעריכה אפשר לשנות רק את הטקסט'**
+  String get editTextOnly;
 }
 
 class _AppLocalizationsDelegate

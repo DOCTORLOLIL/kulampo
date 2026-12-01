@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import '../screens/comments_screen.dart';
 import '../screens/youtube_player_screen.dart';
 import 'artist_widgets.dart';
+import 'edit_text.dart';
 import 'report.dart';
 
 /// A list of posts with likes state. Used by the feed and the artist page.
@@ -129,6 +130,7 @@ class _PostCardState extends State<PostCard> {
     final lang = Localizations.localeOf(context).toLanguageTag();
     final artist = p['artists'] as Map<String, dynamic>? ?? {};
     final canDelete = can(artist, 'posts') || can(artist, 'moderate');
+    final canEdit = can(artist, 'posts');
     final canModerate = can(artist, 'moderate');
     final when = DateTime.parse(p['publish_at'] as String).toLocal();
     final scheduled = when.isAfter(DateTime.now());
@@ -155,12 +157,26 @@ class _PostCardState extends State<PostCard> {
               Icon(Icons.verified, size: 18, color: Colors.blue.shade600, semanticLabel: t.verified),
             ],
           ]),
-          subtitle: Text(scheduled ? t.scheduledFor(whenText) : whenText,
+          subtitle: Text(
+              [scheduled ? t.scheduledFor(whenText) : whenText, if (p['edited_at'] != null) t.edited].join(' · '),
               style: scheduled ? TextStyle(color: cs.tertiary, fontWeight: FontWeight.bold) : null),
           trailing: PopupMenuButton<String>(
             tooltip: t.moreOptions,
-            onSelected: (v) => v == 'delete' ? _delete() : showReportDialog(context, 'post', p['id'] as String),
+            onSelected: (v) async {
+              if (v == 'delete') return _delete();
+              if (v == 'report') return showReportDialog(context, 'post', p['id'] as String);
+              final text = await showEditDialog(context,
+                  initial: p['body'] as String? ?? '',
+                  maxLength: 5000,
+                  save: (s) => editPostText(p['id'] as String, s));
+              if (text != null) setState(() {
+                p['body'] = text;
+                if (!scheduled) p['edited_at'] = DateTime.now().toUtc().toIso8601String();
+              });
+            },
             itemBuilder: (_) => [
+              if (canEdit && (scheduled || canStillEdit(p)) && (p['body'] as String? ?? '').isNotEmpty)
+                PopupMenuItem(value: 'edit', child: Text(t.edit)),
               if (canDelete) PopupMenuItem(value: 'delete', child: Text(t.deletePost))
               else PopupMenuItem(value: 'report', child: Text(t.report)),
             ],

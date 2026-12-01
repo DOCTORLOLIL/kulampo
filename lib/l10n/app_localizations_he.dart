@@ -681,4 +681,22 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get sendAnswer => 'שליחת תשובה';
+
+  @override
+  String get edit => 'עריכה';
+
+  @override
+  String get edited => 'נערך';
+
+  @override
+  String get editHint => 'אפשר לתקן טעויות קטנות בלבד, עד 24 שעות מהפרסום';
+
+  @override
+  String get editTooBig => 'אפשר לתקן רק טעויות קטנות. לשינוי גדול כתבו חדש';
+
+  @override
+  String get editWindowClosed => 'עברו 24 שעות, כבר אי אפשר לערוך';
+
+  @override
+  String get editTextOnly => 'בעריכה אפשר לשנות רק את הטקסט';
 }

@@ -217,5 +217,11 @@
   "requestNeedsInfo": "We need more details about your page request",
   "adminAsks": "Question from the Kulampo team",
   "yourAnswer": "Your answer",
-  "sendAnswer": "Send answer"
+  "sendAnswer": "Send answer",
+  "edit": "Edit",
+  "edited": "edited",
+  "editHint": "Only small fixes, up to 24 hours after posting",
+  "editTooBig": "Only small fixes are allowed. For bigger changes, write a new one",
+  "editWindowClosed": "More than 24 hours passed, editing is closed",
+  "editTextOnly": "Only the text can be edited"
 }

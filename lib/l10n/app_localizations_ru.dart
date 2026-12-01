@@ -685,4 +685,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sendAnswer => 'Отправить ответ';
+
+  @override
+  String get edit => 'Изменить';
+
+  @override
+  String get edited => 'изменено';
+
+  @override
+  String get editHint => 'Только небольшие исправления, в течение 24 часов';
+
+  @override
+  String get editTooBig =>
+      'Можно только небольшие исправления. Для большего — напишите новое';
+
+  @override
+  String get editWindowClosed =>
+      'Прошло более 24 часов, редактирование закрыто';
+
+  @override
+  String get editTextOnly => 'Можно изменить только текст';
 }

@@ -4,6 +4,7 @@ import '../data/chat.dart';
 import '../data/team.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/chat_view.dart';
+import '../widgets/edit_text.dart';
 import '../widgets/report.dart';
 
 /// Private conversation between a fan and an artist.
@@ -71,6 +72,10 @@ class _DmThreadScreenState extends State<DmThreadScreen> {
         highlightUserId: artist['owner_id'] as String?,
         onSend: (s) => sendDm(th['id'] as String, s),
         actionsFor: (m) => [
+          if (m['sender_id'] == myId && canStillEdit(m))
+            MsgAction(t.edit, Icons.edit_outlined, () async {
+              await showEditDialog(context, initial: m['body'] as String, save: (s) => editDm(m['id'] as String, s));
+            }),
           if (m['sender_id'] != myId)
             MsgAction(t.report, Icons.flag_outlined, () => showReportDialog(context, 'message', m['id'] as String)),
         ],

@@ -686,4 +686,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendAnswer => 'Send answer';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get edited => 'edited';
+
+  @override
+  String get editHint => 'Only small fixes, up to 24 hours after posting';
+
+  @override
+  String get editTooBig =>
+      'Only small fixes are allowed. For bigger changes, write a new one';
+
+  @override
+  String get editWindowClosed => 'More than 24 hours passed, editing is closed';
+
+  @override
+  String get editTextOnly => 'Only the text can be edited';
 }

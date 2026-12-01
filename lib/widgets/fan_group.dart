@@ -4,6 +4,7 @@ import '../data/artists.dart';
 import '../data/chat.dart';
 import '../l10n/app_localizations.dart';
 import 'chat_view.dart';
+import 'edit_text.dart';
 import 'report.dart';
 
 /// "Fans group" tab on an artist page.
@@ -66,6 +67,10 @@ class _FanGroupState extends State<FanGroup> {
         final mine = sender == myId;
         return [
           if (!mine) MsgAction(t.report, Icons.flag_outlined, () => showReportDialog(context, 'message', m['id'] as String)),
+          if (mine && canStillEdit(m))
+            MsgAction(t.edit, Icons.edit_outlined, () async {
+              await showEditDialog(context, initial: m['body'] as String, save: (s) => editGroupMessage(m['id'] as String, s));
+            }),
           if (mine || widget.isOwner) MsgAction(t.delete, Icons.delete_outline, () => deleteGroupMessage(m['id'] as String)),
           if (!mine && widget.isOwner)
             MsgAction(t.blockFromGroup, Icons.block, () async {

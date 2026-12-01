@@ -689,4 +689,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sendAnswer => 'Envoyer la réponse';
+
+  @override
+  String get edit => 'Modifier';
+
+  @override
+  String get edited => 'modifié';
+
+  @override
+  String get editHint =>
+      'Petites corrections uniquement, jusqu\'à 24 h après publication';
+
+  @override
+  String get editTooBig =>
+      'Seules les petites corrections sont permises. Pour plus, écrivez-en un nouveau';
+
+  @override
+  String get editWindowClosed => 'Plus de 24 h, modification impossible';
+
+  @override
+  String get editTextOnly => 'Seul le texte peut être modifié';
 }

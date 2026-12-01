@@ -83,3 +83,6 @@ Future<void> deleteComment(String id) => _db.from('comments').delete().eq('id', 
 
 Future<void> sendReport(String type, String id, String reason) =>
     _db.from('reports').insert({'reporter_id': _uid, 'target_type': type, 'target_id': id, 'reason': reason});
+
+Future<void> editPostText(String id, String body) => _db.from('posts').update({'body': body}).eq('id', id);
+Future<void> editComment(String id, String body) => _db.from('comments').update({'body': body}).eq('id', id);

@@ -217,5 +217,11 @@
   "requestNeedsInfo": "Nous avons besoin de précisions sur votre demande",
   "adminAsks": "Question de l'équipe Kulampo",
   "yourAnswer": "Votre réponse",
-  "sendAnswer": "Envoyer la réponse"
+  "sendAnswer": "Envoyer la réponse",
+  "edit": "Modifier",
+  "edited": "modifié",
+  "editHint": "Petites corrections uniquement, jusqu'à 24 h après publication",
+  "editTooBig": "Seules les petites corrections sont permises. Pour plus, écrivez-en un nouveau",
+  "editWindowClosed": "Plus de 24 h, modification impossible",
+  "editTextOnly": "Seul le texte peut être modifié"
 }

@@ -139,7 +139,8 @@ class _ChatViewState extends State<ChatView> {
                             ),
                           Text(m['body'] as String, style: TextStyle(color: mine ? cs.onPrimary : null)),
                           Text(
-                            DateFormat.Hm(lang).format(DateTime.parse(m['created_at'] as String).toLocal()),
+                            [DateFormat.Hm(lang).format(DateTime.parse(m['created_at'] as String).toLocal()),
+                              if (m['edited_at'] != null) t.edited].join(' · '),
                             style: TextStyle(fontSize: 11, color: mine ? cs.onPrimary.withValues(alpha: 0.8) : cs.onSurfaceVariant),
                           ),
                         ]),

@@ -183,10 +183,13 @@ async function reports(){
   const { data } = await db.from('reports').select('*').eq('status','open').order('created_at');
   if (!data?.length) { view.innerHTML = '<div class="card">אין דיווחים פתוחים 🎉</div>'; return; }
   const previews = await Promise.all(data.map(preview));
+  const { data: hist } = await db.from('edit_history').select('row_id, old_body, edited_at').in('row_id', data.map(r => r.target_id)).order('edited_at');
+  const orig = {}; (hist ?? []).forEach(h => { if (!(h.row_id in orig)) orig[h.row_id] = h; });
   view.innerHTML = data.map((r,i) => `
     <div class="card">
       <div class="row"><span class="tag">${typeHe[r.target_type]}</span><span class="tag red">${reasonHe[r.reason]}</span><span class="grow"></span><span class="mut">${date(r.created_at)}</span></div>
       <div class="quote">${esc(previews[i])}</div>
+      ${orig[r.target_id] ? `<div class="quote"><strong>הנוסח המקורי (לפני עריכה):</strong> ${esc(orig[r.target_id].old_body)}</div>` : ''}
       <div class="row">
         ${r.target_type !== 'user' ? `<button class="b bad" data-act="del" data-i="${i}">מחיקת התוכן</button>` : `<button class="b bad" data-act="ban" data-i="${i}">חסימת המשתמש</button>`}
         <button class="b sec" data-act="dismiss" data-i="${i}">אין בעיה</button>

@@ -5,6 +5,7 @@ import '../data/chat.dart' show isBlockedWord;
 import '../data/posts.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/report.dart';
+import '../widgets/edit_text.dart';
 
 class CommentsScreen extends StatefulWidget {
   const CommentsScreen({super.key, required this.postId, required this.isPostOwner});
@@ -65,12 +66,16 @@ class _CommentsScreenState extends State<CommentsScreen> {
                       child: url == null ? const Icon(Icons.person) : null,
                     ),
                     title: Text(p?['display_name'] as String? ?? ''),
-                    subtitle: Text(c['body'] as String),
+                    subtitle: Text(c['edited_at'] != null ? '${c['body']} · ${t.edited}' : c['body'] as String),
                     trailing: PopupMenuButton<String>(
                       tooltip: t.moreOptions,
                       onSelected: (v) async {
                         if (v == 'report') {
                           showReportDialog(context, 'comment', c['id'] as String);
+                        } else if (v == 'edit') {
+                          final s = await showEditDialog(context,
+                              initial: c['body'] as String, save: (x) => editComment(c['id'] as String, x));
+                          if (s != null) _reload();
                         } else {
                           await deleteComment(c['id'] as String);
                           _reload();
@@ -78,6 +83,7 @@ class _CommentsScreenState extends State<CommentsScreen> {
                       },
                       itemBuilder: (_) => [
                         if (c['user_id'] != me) PopupMenuItem(value: 'report', child: Text(t.report)),
+                        if (c['user_id'] == me && canStillEdit(c)) PopupMenuItem(value: 'edit', child: Text(t.edit)),
                         if (canDelete) PopupMenuItem(value: 'delete', child: Text(t.delete)),
                       ],
                     ),

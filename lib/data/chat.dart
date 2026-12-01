@@ -82,3 +82,7 @@ Future<void> markThreadRead(String threadId) => _db
     .eq('thread_id', threadId)
     .neq('sender_id', myId)
     .isFilter('read_at', null);
+
+Future<void> editGroupMessage(String id, String body) =>
+    _db.from('group_messages').update({'body': body}).eq('id', id);
+Future<void> editDm(String id, String body) => _db.from('dm_messages').update({'body': body}).eq('id', id);

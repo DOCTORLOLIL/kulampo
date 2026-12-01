@@ -682,4 +682,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sendAnswer => 'إرسال الإجابة';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get edited => 'مُعدّل';
+
+  @override
+  String get editHint => 'تصحيحات صغيرة فقط، خلال 24 ساعة من النشر';
+
+  @override
+  String get editTooBig =>
+      'يُسمح بتصحيحات صغيرة فقط. للتغييرات الكبيرة اكتب جديداً';
+
+  @override
+  String get editWindowClosed => 'مرّت 24 ساعة، لم يعد التعديل ممكناً';
+
+  @override
+  String get editTextOnly => 'يمكن تعديل النص فقط';
 }
