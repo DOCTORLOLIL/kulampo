@@ -25,7 +25,7 @@ class _AuthGateState extends State<AuthGate> {
   Future<Map<String, dynamic>?> _load(String id) async {
     final p = await _db
         .from('profiles')
-        .select('id, display_name, avatar_url, role, language, region, onboarded, is_admin')
+        .select('id, display_name, avatar_url, role, language, region, onboarded, is_admin, phone_check')
         .eq('id', id)
         .maybeSingle();
     if (p != null) p['phone'] = await _db.rpc('my_phone');

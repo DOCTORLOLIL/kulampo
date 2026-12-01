@@ -370,7 +370,7 @@ class _ManageTabState extends State<_ManageTab> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TeamScreen(artistId: a['id'] as String))),
               ),
-            if (isOwner && a['verified'] != true)
+            if (isOwner && a['verified'] != true && widget.profile['phone_check'] == 'verified')
               ListTile(
                 leading: Icon(Icons.verified_outlined, color: Colors.blue.shade600),
                 title: Text(t.requestVerification),
@@ -389,12 +389,24 @@ class _ManageTabState extends State<_ManageTab> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: widget.onNewPage,
               ),
-            if (Supabase.instance.client.auth.currentUser?.phoneConfirmedAt == null)
+            if (isOwner)
               ListTile(
-                leading: const Icon(Icons.phone_iphone),
-                title: Text(t.verifyPhone),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PhoneVerifyScreen())),
+                leading: Icon(
+                  widget.profile['phone_check'] == 'verified' ? Icons.verified_user : Icons.phone_in_talk_outlined,
+                  color: widget.profile['phone_check'] == 'verified' ? Colors.green.shade600 : null,
+                ),
+                title: Text(switch (widget.profile['phone_check']) {
+                  'verified' => t.phoneOk,
+                  'failed' => t.phoneFailed,
+                  _ => t.phonePending,
+                }),
+              ),
+            if (isOwner && a['verified'] != true && widget.profile['phone_check'] != 'verified')
+              ListTile(
+                leading: Icon(Icons.verified_outlined, color: Colors.grey.shade500),
+                title: Text(t.requestVerification),
+                subtitle: Text(t.verifyNeedsPhone),
+                enabled: false,
               ),
           ]),
         ),

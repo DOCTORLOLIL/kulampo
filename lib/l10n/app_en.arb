@@ -227,5 +227,9 @@
   "privacyPolicy": "Privacy policy",
   "termsOfUse": "Terms of use",
   "agreeTerms": "By signing up you agree to the Terms of use and the Privacy policy",
-  "openPhoto": "Open photo"
+  "openPhoto": "Open photo",
+  "phonePending": "Your phone is waiting for a verification call from the Kulampo team",
+  "phoneOk": "Phone verified",
+  "phoneFailed": "We couldn't verify your phone. Check the number in settings",
+  "verifyNeedsPhone": "You can request a blue check after your phone is verified"
 }

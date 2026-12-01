@@ -227,5 +227,9 @@
   "privacyPolicy": "Politique de confidentialité",
   "termsOfUse": "Conditions d'utilisation",
   "agreeTerms": "En vous inscrivant, vous acceptez les Conditions et la Politique de confidentialité",
-  "openPhoto": "Ouvrir la photo"
+  "openPhoto": "Ouvrir la photo",
+  "phonePending": "Votre téléphone attend un appel de vérification de l'équipe Kulampo",
+  "phoneOk": "Téléphone vérifié",
+  "phoneFailed": "Vérification impossible. Vérifiez le numéro dans les paramètres",
+  "verifyNeedsPhone": "Vous pourrez demander le badge après vérification du téléphone"
 }

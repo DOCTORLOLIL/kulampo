@@ -56,6 +56,7 @@
 <div id="app" class="hidden">
   <nav role="tablist" aria-label="אזורים">
     <button role="tab" data-t="dash">סקירה</button>
+    <button role="tab" data-t="phones">אימות טלפון</button>
     <button role="tab" data-t="verify">וי כחול</button>
     <button role="tab" data-t="pages">בקשות דפים</button>
     <button role="tab" data-t="reports">דיווחים</button>
@@ -101,7 +102,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
 function show(t){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   view.innerHTML = '<p class="mut">טוען…</p>';
-  ({ dash, verify, pages, reports, users, artists, cats, words, bcast })[t]();
+  ({ dash, phones, verify, pages, reports, users, artists, cats, words, bcast })[t]();
   view.focus();
 }
 
@@ -131,6 +132,25 @@ async function verify(){
   });
 }
 
+
+
+// ---------- manual phone check (call the artist) ----------
+async function phones(){
+  const list = await rpc('admin_phone_queue');
+  if (!list?.length) { view.innerHTML = '<div class="card">אין אומנים שממתינים לאימות 🎉</div>'; return; }
+  view.innerHTML = '<p class="mut">מתקשרים לאומן, מוודאים שזה הוא, ומסמנים. אומן שמשנה מספר חוזר לרשימה.</p>' + list.map((u,i) => `
+    <div class="card row">
+      <div class="grow"><strong>${esc(u.display_name)}</strong> <span class="mut" dir="ltr">${esc(u.email)}</span>
+        ${u.phone_check === 'failed' ? '<span class="tag red">סומן "לא תקין"</span>' : ''}<br>
+        <span class="mut">דפים: ${(u.pages ?? []).map(p => esc(p.name) + ' (' + p.followers + ')').join(' · ') || 'עוד אין'} · נרשם ${date(u.created_at)}</span></div>
+      <a class="b sec" style="text-decoration:none;display:inline-flex;align-items:center" href="tel:${esc(u.phone)}" dir="ltr">📞 ${esc(u.phone)}</a>
+      <button class="b ok" data-u="${u.id}" data-r="verified">אומת ✓</button>
+      <button class="b bad" data-u="${u.id}" data-r="failed">לא תקין</button>
+    </div>`).join('');
+  view.querySelectorAll('button[data-u]').forEach(b => b.onclick = async () => {
+    await rpc('admin_set_phone_check', { u: b.dataset.u, result: b.dataset.r }); toast('עודכן'); phones();
+  });
+}
 
 // ---------- extra page requests ----------
 const statusHe = { open:'ממתינה להחלטה', needs_info:'ממתינה לתשובת האומן' };
