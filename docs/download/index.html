@@ -24,6 +24,11 @@
   nav button[aria-pressed="true"] { background:#fff; color:#4A0FB0; font-weight:700; }
   a:focus-visible, button:focus-visible { outline:3px solid #FFC93C; outline-offset:3px; }
   footer { margin-top:24px; font-size:.95rem; } footer a { color:#fff; }
+  main { display:flex; flex-direction:column; align-items:center; width:100%; }
+  .qr { margin-top:18px; background:#fff; color:#1a0040; border-radius:18px; padding:14px 14px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .qr svg { width:180px; height:180px; display:block; }
+  .qr span { font-size:.95rem; font-weight:600; max-width:200px; }
+  @media (max-width: 700px), (pointer: coarse) { .qr { display:none; } }
 </style>
 </head>
 <body>
@@ -34,27 +39,37 @@
     <a class="btn apk" id="apk" href="kulampo.apk" download></a>
     <a class="btn web" id="web" href="/app/"></a>
   </div>
+  <div class="qr" id="qrbox" hidden><div id="qr" role="img"></div><span id="qrtxt"></span></div>
   <p class="note" id="note"></p>
   <nav aria-label="Language">
     <button data-l="he">עברית</button><button data-l="en">English</button><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="ru">Русский</button>
   </nav>
 </main>
 <footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a></footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 const T = {
-  he:{dir:"rtl",t:"כל האומנים שאתם אוהבים, במקום אחד.",apk:"⬇️ הורדה לאנדרואיד (APK)",web:"📝 הרשמה בדפדפן",n:"אייפון? בינתיים משתמשים בגרסת הדפדפן. אנדרואיד: אחרי ההורדה צריך לאשר התקנה ממקור לא ידוע.",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
-  en:{dir:"ltr",t:"All the artists you love, in one place.",apk:"⬇️ Download for Android (APK)",web:"📝 Sign up in the browser",n:"iPhone? For now, use the browser version. Android: after downloading, allow installing from unknown sources.",b:"A bulu.ltd project",a:"Accessibility statement"},
-  ar:{dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد.",apk:"⬇️ تحميل لأندرويد (APK)",web:"📝 التسجيل عبر المتصفح",n:"آيفون؟ استخدم نسخة المتصفح حالياً. أندرويد: بعد التحميل اسمح بالتثبيت من مصادر غير معروفة.",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
-  fr:{dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit.",apk:"⬇️ Télécharger pour Android (APK)",web:"📝 S'inscrire dans le navigateur",n:"iPhone ? Utilisez pour l'instant la version navigateur. Android : autorisez l'installation depuis des sources inconnues.",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
-  ru:{dir:"ltr",t:"Все любимые артисты в одном месте.",apk:"⬇️ Скачать для Android (APK)",web:"📝 Регистрация в браузере",n:"iPhone? Пока используйте версию для браузера. Android: разрешите установку из неизвестных источников.",b:"Проект bulu.ltd",a:"Заявление о доступности"}
+  he:{q:"סרקו עם הטלפון להורדה ישירה",dir:"rtl",t:"כל האומנים שאתם אוהבים, במקום אחד.",apk:"⬇️ הורדה לאנדרואיד (APK)",web:"📝 הרשמה בדפדפן",n:"אייפון? בינתיים משתמשים בגרסת הדפדפן. אנדרואיד: אחרי ההורדה צריך לאשר התקנה ממקור לא ידוע.",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
+  en:{q:"Scan with your phone to download",dir:"ltr",t:"All the artists you love, in one place.",apk:"⬇️ Download for Android (APK)",web:"📝 Sign up in the browser",n:"iPhone? For now, use the browser version. Android: after downloading, allow installing from unknown sources.",b:"A bulu.ltd project",a:"Accessibility statement"},
+  ar:{q:"امسح بالهاتف للتحميل المباشر",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد.",apk:"⬇️ تحميل لأندرويد (APK)",web:"📝 التسجيل عبر المتصفح",n:"آيفون؟ استخدم نسخة المتصفح حالياً. أندرويد: بعد التحميل اسمح بالتثبيت من مصادر غير معروفة.",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
+  fr:{q:"Scannez avec votre téléphone pour télécharger",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit.",apk:"⬇️ Télécharger pour Android (APK)",web:"📝 S'inscrire dans le navigateur",n:"iPhone ? Utilisez pour l'instant la version navigateur. Android : autorisez l'installation depuis des sources inconnues.",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
+  ru:{q:"Отсканируйте телефоном для загрузки",dir:"ltr",t:"Все любимые артисты в одном месте.",apk:"⬇️ Скачать для Android (APK)",web:"📝 Регистрация в браузере",n:"iPhone? Пока используйте версию для браузера. Android: разрешите установку из неизвестных источников.",b:"Проект bulu.ltd",a:"Заявление о доступности"}
 };
 function setLang(l){
   const x=T[l]||T.en;
   document.documentElement.lang=l; document.documentElement.dir=x.dir;
-  tagline.textContent=x.t; apk.textContent=x.apk; web.textContent=x.web; note.textContent=x.n; by.textContent=x.b; acc.textContent=x.a;
+  tagline.textContent=x.t; apk.textContent=x.apk; web.textContent=x.web; note.textContent=x.n; qrtxt.textContent=x.q; qr.setAttribute('aria-label', x.q); by.textContent=x.b; acc.textContent=x.a;
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
   try{localStorage.setItem("lang",l);}catch(e){}
 }
+// QR that downloads the APK directly (shown on computers only)
+try {
+  const code = qrcode(0, 'M');
+  code.addData('https://kulampo.biz/download/kulampo.apk');
+  code.make();
+  qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  qrbox.hidden = false;
+} catch (e) {}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let saved=null; try{saved=localStorage.getItem("lang");}catch(e){}
 setLang(saved || (navigator.language||"he").slice(0,2));
