@@ -223,5 +223,9 @@
   "editHint": "Only small fixes, up to 24 hours after posting",
   "editTooBig": "Only small fixes are allowed. For bigger changes, write a new one",
   "editWindowClosed": "More than 24 hours passed, editing is closed",
-  "editTextOnly": "Only the text can be edited"
+  "editTextOnly": "Only the text can be edited",
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use",
+  "agreeTerms": "By signing up you agree to the Terms of use and the Privacy policy",
+  "openPhoto": "Open photo"
 }

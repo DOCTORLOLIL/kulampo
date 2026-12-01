@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../data/team.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/legal_links.dart';
 import '../widgets/notif_settings.dart';
 import '../widgets/artist_widgets.dart';
 
@@ -91,6 +92,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ListTile(leading: const Icon(Icons.language), title: Text(t.language), trailing: const LanguagePicker()),
         const MyRegionTile(),
+        ListTile(
+          leading: const Icon(Icons.privacy_tip_outlined),
+          title: Text(t.privacyPolicy),
+          onTap: () => openLegal(context, 'privacy'),
+        ),
+        ListTile(
+          leading: const Icon(Icons.gavel_outlined),
+          title: Text(t.termsOfUse),
+          onTap: () => openLegal(context, 'terms'),
+        ),
         ListTile(
           leading: const Icon(Icons.accessibility_new),
           title: Text(t.accessibility),

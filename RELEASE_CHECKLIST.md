@@ -1,19 +1,31 @@
-# Kulampo – Release checklist
+# Kulampo – Release checklist (updated 2026-12-01)
 
-- [ ] Replace default Flutter app icon and splash
-- [ ] Replace demo home page (MyHomePage) with real screens
-- [ ] Privacy policy + terms of use pages
-- [ ] In-app account deletion (Apple requirement)
-- [ ] Report / block buttons on all user content (Apple requirement)
-- [ ] TalkBack test on main screens
-- [ ] Link to accessibility statement (https://bulu.ltd/accessibility/) from Settings / About
-- [ ] Check all 5 languages (he, en, ar, fr, ru) incl. RTL screens
-- [ ] Remove any demo data / test keys
-- [ ] Apple sign-in (required by Apple when Google sign-in exists)
-- [ ] Google sign-in: production OAuth client + SHA-1 of release key
-- [ ] Supabase: custom SMTP for auth emails (default limit is very low)
-- [ ] Supabase: turn "Confirm email" back ON (turned off for development)
-- [ ] Replace temporary app icon: it uses Facebook/Instagram/YouTube/TikTok logos — stores reject other brands' logos
-- [ ] SMS provider in Supabase (Auth → Phone) + set requirePhoneVerificationForArtists = true
-- [ ] Privacy policy: phone number (stored privately, used for verification/contact only), location (not stored)
-- [ ] QR / download page: replace APK link with store links (appDownloadUrl in lib/app_state.dart)
+## Done ✅
+- [x] Privacy policy (5 languages): https://kulampo.biz/privacy/
+- [x] Terms of use (5 languages): https://kulampo.biz/terms/
+- [x] Account deletion page for Google Play: https://kulampo.biz/delete-account/
+- [x] In-app account deletion (Apple + Google requirement)
+- [x] Report + block on all user content (Apple requirement)
+- [x] Links to privacy / terms / accessibility statement in Profile, and "you agree" line on sign-in
+- [x] App name "Kulampo" (Android label + iOS bundle name)
+- [x] Release signing reads android/key.properties (falls back to debug keys)
+- [x] Icon-only buttons have tooltips; post photos have screen-reader labels
+
+## Still needed before the stores ⏳
+- [ ] **App icon**: replace temporary icon (it shows Facebook/Instagram/YouTube/TikTok logos — stores reject this)
+- [ ] **Upload key**: create android/upload-keystore.jks + android/key.properties (never commit them)
+- [ ] Build an **App Bundle** for Play: `flutter build appbundle --release`
+- [ ] Google Play Console account ($25 once) + store listing: short/long description (5 languages), screenshots, feature graphic 1024x500
+- [ ] Play "Data safety" form: email, phone, name, photos, user content, messages; location used on device only; data encrypted in transit; users can delete
+- [ ] Content rating questionnaire (user-generated content + chat → moderation exists)
+- [ ] Apple: developer account ($99/yr), Sign in with Apple (required because Google sign-in exists)
+- [ ] Google sign-in: production OAuth client + SHA-1 of the upload key
+- [ ] Supabase: turn "Confirm email" back ON, custom SMTP for auth emails
+- [ ] SMS provider in Supabase + set requirePhoneVerificationForArtists = true
+- [ ] Push notifications (Firebase)
+- [ ] TalkBack test on main screens (fan + artist menus), large font size test
+- [ ] Check all 5 languages incl. RTL (he, ar)
+- [ ] Remove test data (test posts / events / group messages) from the database
+- [ ] QR / download page: switch to store links when published (appDownloadUrl in lib/app_state.dart)
+- [ ] Contact email in legal pages: confirm bulultd@gmail.com (tools/legal_content.py → run tools/make_legal.py)
+- [ ] Optional: lawyer review of privacy policy / terms before monetization (ads, promotion tools)

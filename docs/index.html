@@ -37,19 +37,19 @@
     <button data-l="ru">Русский</button>
   </nav>
 </main>
-<footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a></footer>
+<footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a> · <a href="/privacy/" id="pp"></a> · <a href="/terms/" id="tu"></a></footer>
 <script>
 const T = {
-  he:{w:"לגרסת הדפדפן ←",dir:"rtl",t:"כל האומנים שאתה אוהב, במקום אחד. עדכונים, הופעות וקהילת אוהדים.",s:"⬇️ הורדת האפליקציה",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
-  en:{w:"Open in browser →",dir:"ltr",t:"All the artists you love, in one place. Updates, shows and a fan community.",s:"⬇️ Get the app",b:"A bulu.ltd project",a:"Accessibility statement"},
-  ar:{w:"افتح في المتصفح ←",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد. تحديثات، عروض ومجتمع معجبين.",s:"⬇️ حمّل التطبيق",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
-  fr:{w:"Ouvrir dans le navigateur →",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit. Actus, concerts et communauté de fans.",s:"⬇️ Télécharger l'app",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
-  ru:{w:"Открыть в браузере →",dir:"ltr",t:"Все любимые артисты в одном месте. Новости, концерты и сообщество фанатов.",s:"⬇️ Скачать приложение",b:"Проект bulu.ltd",a:"Заявление о доступности"}
+  he:{pp:"מדיניות פרטיות",tu:"תנאי שימוש",w:"לגרסת הדפדפן ←",dir:"rtl",t:"כל האומנים שאתה אוהב, במקום אחד. עדכונים, הופעות וקהילת אוהדים.",s:"⬇️ הורדת האפליקציה",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
+  en:{pp:"Privacy",tu:"Terms",w:"Open in browser →",dir:"ltr",t:"All the artists you love, in one place. Updates, shows and a fan community.",s:"⬇️ Get the app",b:"A bulu.ltd project",a:"Accessibility statement"},
+  ar:{pp:"الخصوصية",tu:"الشروط",w:"افتح في المتصفح ←",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد. تحديثات، عروض ومجتمع معجبين.",s:"⬇️ حمّل التطبيق",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
+  fr:{pp:"Confidentialité",tu:"Conditions",w:"Ouvrir dans le navigateur →",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit. Actus, concerts et communauté de fans.",s:"⬇️ Télécharger l'app",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
+  ru:{pp:"Конфиденциальность",tu:"Условия",w:"Открыть в браузере →",dir:"ltr",t:"Все любимые артисты в одном месте. Новости, концерты и сообщество фанатов.",s:"⬇️ Скачать приложение",b:"Проект bulu.ltd",a:"Заявление о доступности"}
 };
 function setLang(l){
   const x=T[l]||T.en;
   document.documentElement.lang=l; document.documentElement.dir=x.dir;
-  tagline.textContent=x.t; soon.textContent=x.s; by.textContent=x.b; acc.textContent=x.a; web.textContent=x.w;
+  tagline.textContent=x.t; soon.textContent=x.s; by.textContent=x.b; acc.textContent=x.a; pp.textContent=x.pp; tu.textContent=x.tu; web.textContent=x.w;
   document.title="Kulampo";
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
   try{localStorage.setItem("lang",l);}catch(e){}

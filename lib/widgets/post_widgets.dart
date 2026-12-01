@@ -259,9 +259,13 @@ class _Images extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (urls.length == 1) {
-      return GestureDetector(
-        onTap: () => _open(context, 0),
-        child: Image.network(urls.first, fit: BoxFit.cover),
+      return Semantics(
+        button: true,
+        label: AppLocalizations.of(context)!.openPhoto,
+        child: GestureDetector(
+          onTap: () => _open(context, 0),
+          child: Image.network(urls.first, fit: BoxFit.cover, excludeFromSemantics: true),
+        ),
       );
     }
     return GridView.count(
@@ -272,7 +276,13 @@ class _Images extends StatelessWidget {
       crossAxisSpacing: 2,
       children: [
         for (var i = 0; i < urls.length; i++)
-          GestureDetector(onTap: () => _open(context, i), child: Image.network(urls[i], fit: BoxFit.cover)),
+          Semantics(
+            button: true,
+            label: '${AppLocalizations.of(context)!.openPhoto} ${i + 1}',
+            child: GestureDetector(
+                onTap: () => _open(context, i),
+                child: Image.network(urls[i], fit: BoxFit.cover, excludeFromSemantics: true)),
+          ),
       ],
     );
   }

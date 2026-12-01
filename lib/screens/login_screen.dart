@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../l10n/app_localizations.dart';
 import '../supabase_config.dart';
 import '../widgets/get_app.dart';
+import '../widgets/legal_links.dart';
 import '../widgets/language_picker.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -125,6 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: () => setState(() => _signUp = !_signUp),
                       child: Text(_signUp ? t.haveAccount : t.noAccount),
                     ),
+                    const AgreeTermsLine(),
                     const SizedBox(height: 16),
                     const Center(child: GetAppCard()),
                   ],

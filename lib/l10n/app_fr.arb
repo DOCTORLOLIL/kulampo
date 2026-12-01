@@ -223,5 +223,9 @@
   "editHint": "Petites corrections uniquement, jusqu'à 24 h après publication",
   "editTooBig": "Seules les petites corrections sont permises. Pour plus, écrivez-en un nouveau",
   "editWindowClosed": "Plus de 24 h, modification impossible",
-  "editTextOnly": "Seul le texte peut être modifié"
+  "editTextOnly": "Seul le texte peut être modifié",
+  "privacyPolicy": "Politique de confidentialité",
+  "termsOfUse": "Conditions d'utilisation",
+  "agreeTerms": "En vous inscrivant, vous acceptez les Conditions et la Politique de confidentialité",
+  "openPhoto": "Ouvrir la photo"
 }

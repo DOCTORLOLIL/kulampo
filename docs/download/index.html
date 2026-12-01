@@ -45,20 +45,20 @@
     <button data-l="he">עברית</button><button data-l="en">English</button><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="ru">Русский</button>
   </nav>
 </main>
-<footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a></footer>
+<footer><a href="https://bulu.ltd" id="by"></a> · <a href="https://bulu.ltd/accessibility/" id="acc"></a> · <a href="/privacy/" id="pp"></a> · <a href="/terms/" id="tu"></a></footer>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 const T = {
-  he:{q:"סרקו עם הטלפון להורדה ישירה",dir:"rtl",t:"כל האומנים שאתם אוהבים, במקום אחד.",apk:"⬇️ הורדה לאנדרואיד (APK)",web:"📝 הרשמה בדפדפן",n:"אייפון? בינתיים משתמשים בגרסת הדפדפן. אנדרואיד: אחרי ההורדה צריך לאשר התקנה ממקור לא ידוע.",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
-  en:{q:"Scan with your phone to download",dir:"ltr",t:"All the artists you love, in one place.",apk:"⬇️ Download for Android (APK)",web:"📝 Sign up in the browser",n:"iPhone? For now, use the browser version. Android: after downloading, allow installing from unknown sources.",b:"A bulu.ltd project",a:"Accessibility statement"},
-  ar:{q:"امسح بالهاتف للتحميل المباشر",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد.",apk:"⬇️ تحميل لأندرويد (APK)",web:"📝 التسجيل عبر المتصفح",n:"آيفون؟ استخدم نسخة المتصفح حالياً. أندرويد: بعد التحميل اسمح بالتثبيت من مصادر غير معروفة.",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
-  fr:{q:"Scannez avec votre téléphone pour télécharger",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit.",apk:"⬇️ Télécharger pour Android (APK)",web:"📝 S'inscrire dans le navigateur",n:"iPhone ? Utilisez pour l'instant la version navigateur. Android : autorisez l'installation depuis des sources inconnues.",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
-  ru:{q:"Отсканируйте телефоном для загрузки",dir:"ltr",t:"Все любимые артисты в одном месте.",apk:"⬇️ Скачать для Android (APK)",web:"📝 Регистрация в браузере",n:"iPhone? Пока используйте версию для браузера. Android: разрешите установку из неизвестных источников.",b:"Проект bulu.ltd",a:"Заявление о доступности"}
+  he:{pp:"מדיניות פרטיות",tu:"תנאי שימוש",q:"סרקו עם הטלפון להורדה ישירה",dir:"rtl",t:"כל האומנים שאתם אוהבים, במקום אחד.",apk:"⬇️ הורדה לאנדרואיד (APK)",web:"📝 הרשמה בדפדפן",n:"אייפון? בינתיים משתמשים בגרסת הדפדפן. אנדרואיד: אחרי ההורדה צריך לאשר התקנה ממקור לא ידוע.",b:"מיזם של bulu.ltd",a:"הצהרת נגישות"},
+  en:{pp:"Privacy",tu:"Terms",q:"Scan with your phone to download",dir:"ltr",t:"All the artists you love, in one place.",apk:"⬇️ Download for Android (APK)",web:"📝 Sign up in the browser",n:"iPhone? For now, use the browser version. Android: after downloading, allow installing from unknown sources.",b:"A bulu.ltd project",a:"Accessibility statement"},
+  ar:{pp:"الخصوصية",tu:"الشروط",q:"امسح بالهاتف للتحميل المباشر",dir:"rtl",t:"كل الفنانين الذين تحبهم في مكان واحد.",apk:"⬇️ تحميل لأندرويد (APK)",web:"📝 التسجيل عبر المتصفح",n:"آيفون؟ استخدم نسخة المتصفح حالياً. أندرويد: بعد التحميل اسمح بالتثبيت من مصادر غير معروفة.",b:"مشروع من bulu.ltd",a:"بيان إمكانية الوصول"},
+  fr:{pp:"Confidentialité",tu:"Conditions",q:"Scannez avec votre téléphone pour télécharger",dir:"ltr",t:"Tous les artistes que vous aimez, au même endroit.",apk:"⬇️ Télécharger pour Android (APK)",web:"📝 S'inscrire dans le navigateur",n:"iPhone ? Utilisez pour l'instant la version navigateur. Android : autorisez l'installation depuis des sources inconnues.",b:"Un projet bulu.ltd",a:"Déclaration d'accessibilité"},
+  ru:{pp:"Конфиденциальность",tu:"Условия",q:"Отсканируйте телефоном для загрузки",dir:"ltr",t:"Все любимые артисты в одном месте.",apk:"⬇️ Скачать для Android (APK)",web:"📝 Регистрация в браузере",n:"iPhone? Пока используйте версию для браузера. Android: разрешите установку из неизвестных источников.",b:"Проект bulu.ltd",a:"Заявление о доступности"}
 };
 function setLang(l){
   const x=T[l]||T.en;
   document.documentElement.lang=l; document.documentElement.dir=x.dir;
-  tagline.textContent=x.t; apk.textContent=x.apk; web.textContent=x.web; note.textContent=x.n; qrtxt.textContent=x.q; qr.setAttribute('aria-label', x.q); by.textContent=x.b; acc.textContent=x.a;
+  tagline.textContent=x.t; apk.textContent=x.apk; web.textContent=x.web; note.textContent=x.n; qrtxt.textContent=x.q; qr.setAttribute('aria-label', x.q); by.textContent=x.b; acc.textContent=x.a; pp.textContent=x.pp; tu.textContent=x.tu;
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
   try{localStorage.setItem("lang",l);}catch(e){}
 }
