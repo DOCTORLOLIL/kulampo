@@ -29,3 +29,13 @@
 - [ ] QR / download page: switch to store links when published (appDownloadUrl in lib/app_state.dart)
 - [ ] Contact email ceo@kulampo.biz: set up Cloudflare Email Routing + Gmail "Send mail as"
 - [ ] Optional: lawyer review of privacy policy / terms before monetization (ads, promotion tools)
+
+## iPhone (branch: ios)
+- [x] Login callback URL scheme, permission texts in 5 languages, iPhone-only target, automatic build check (.github/workflows/ios.yml)
+- [ ] Apple developer account: signing, TestFlight, test on a real iPhone
+- [ ] Sign in with Apple (also listed above)
+- [ ] Push: iOS app in Firebase, GoogleService-Info.plist, APNs key, Push capability. Until then the app works without push on iPhone
+- [ ] New app icon: run `dart run flutter_launcher_icons` on this branch too
+- [ ] Check on a device: Google login returns to the app, YouTube player fullscreen, map, photo upload
+- [ ] Native speaker check of the Arabic, French and Russian permission texts
+- [ ] VoiceOver test on main screens

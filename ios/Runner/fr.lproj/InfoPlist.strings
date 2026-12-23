@@ -1,0 +1,3 @@
+"NSPhotoLibraryUsageDescription" = "Kulampo utilise vos photos pour votre profil, votre couverture et vos publications.";
+"NSCameraUsageDescription" = "Kulampo utilise l’appareil photo pour prendre une photo de profil.";
+"NSLocationWhenInUseUsageDescription" = "Kulampo utilise votre position pour afficher les événements près de chez vous.";

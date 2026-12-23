@@ -1,0 +1,3 @@
+"NSPhotoLibraryUsageDescription" = "يستخدم Kulampo صورك لتعيين صورة الملف الشخصي والغلاف ولإضافة صور إلى المنشورات.";
+"NSCameraUsageDescription" = "يستخدم Kulampo الكاميرا لالتقاط صورة للملف الشخصي.";
+"NSLocationWhenInUseUsageDescription" = "يستخدم Kulampo موقعك لعرض الفعاليات القريبة منك.";
